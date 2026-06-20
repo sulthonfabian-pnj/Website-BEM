@@ -1,78 +1,83 @@
 import React from "react";
 
-import logo from "../../../../assets/images/kemas/logo-kemas.png";
-import kobid from "../../../../assets/images/kemas/kabid.png";
-import deptPNK from "../../../../assets/images/kemas/dept-pnk.png";
-import deptAdvok from "../../../../assets/images/kemas/dept-advok.png";
+import logo from "../../../../assets/images/logo/kominfo.png";
+import kobid from "../../../../assets/images/logo/kominfo.png";
+import deptDeskre from "../../../../assets/images/logo/deskre.png";
+import deptHumas from "../../../../assets/images/logo/humas.png";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Kominfo = () => {
-  const dataKemas = {
-    id: "kemahasiswaan",
-    namaBidang: "Bidang Kemahasiswaan",
+  const dataKominfo = {
+    id: "kominfo",
+    namaBidang: "Bidang Komunikasi & Informasi",
     tahun: "BEM PNJ 2026",
-    tagline: "Short Description / Tagline",
+    tagline: "Branding Kreatif, Portal Informasi Terintegrasi",
     deskripsiUtama:
-      "Mewadahi aspirasi mahasiswa serta meningkatkan kesejahteraan dan pengembangan potensi mahasiswa PNJ.",
+      "Menjadi episentrum sirkulasi informasi kemahasiswaan, pengelolaan citra (branding) BEM PNJ, serta menjalin kemitraan media komunikasi secara terarah.",
     logo: logo,
     fotoKabid: kobid,
     departemen: [
       {
-        id: "advokasi",
-        nama: "Departemen Advokasi",
-        foto: deptAdvok,
-        tugasFungsi: "Pelayanan & Pendampingan",
+        id: "media-kreatif",
+        nama: "Departemen Desain Kreator",
+        foto: deptDeskre,
+        tugasFungsi: "Branding, Desain Grafis & Produksi Multimedia",
         deskripsi:
-          "Tuliskan deskripsi mengenai advokasi hak-hak mahasiswa dan pelayanan aspirasi di sini. Fokus pada bagaimana departemen ini menjadi jembatan antara mahasiswa dan birokrasi kampus.",
-        proker: {
-          nama: "Ruang Advokasi (Ruadvok)",
-          deskripsi:
-            "Platform pelaporan masalah akademik, fasilitas, dan UKT mahasiswa.",
-          waktu: "Setiap Saat (Sepanjang Kepengurusan)",
-        },
+          "Departemen yang bertanggung jawab penuh dalam perancangan standar identitas visual (branding) kabinet BEM PNJ, pengelolaan media sosial, serta dokumentasi estetis dan sinematik seluruh kegiatan organisasi.",
+        proker: null,
         agenda: [
           {
-            nama: "Kawal UKT",
+            nama: "BEM Identity & Documentation (BEM-ID)",
             deskripsi:
-              "Pendampingan pengajuan penurunan atau pencicilan UKT mahasiswa.",
+              "Merancang identitas visual kabinet (Grand Launching), menyusun Laporan 100 Hari Kerja, memproduksi Video Profile kabinet, serta mendokumentasikan pencapaian akhir periode (Closing Kabinet) secara transparan.",
           },
           {
-            nama: "Sarasehan Pimpinan",
+            nama: "Daily Motivasi Mahasiswa (DM-PNJ)",
             deskripsi:
-              "Diskusi terbuka antara mahasiswa dan jajaran direksi PNJ.",
+              "Pemberian dukungan moral bagi mahasiswa PNJ melalui konten kutipan motivatif di media sosial serta pengembangan mading kampus interaktif berbasis sticky notes.",
+          },
+          {
+            nama: "Sistem Informasi Mahasiswa (SIM-PNJ)",
+            deskripsi:
+              "Penyediaan sarana pusat informasi visual yang orisinal mengenai profil jurusan, fasilitas kampus, dan sarana prasarana di Politeknik Negeri Jakarta.",
           },
         ],
       },
       {
-        id: "penalaran",
-        nama: "Departemen Penalaran & Keilmuan",
-        foto: deptPNK,
-        tugasFungsi: "Fasilitas & Bantuan",
+        id: "humas-informasi",
+        nama: "Departemen Hubungan Masyarakat",
+        foto: deptHumas,
+        tugasFungsi: "Media Relations, Jaringan Kampus & Kemitraan Strategis",
         deskripsi:
-          "Departemen yang berfokus pada penyediaan informasi beasiswa, bantuan logistik, dan pengembangan kesejahteraan fisik maupun mental mahasiswa.",
+          "Departemen yang bertugas membangun citra positif organisasi, menjalin silaturahmi dengan Himpunan Mahasiswa Jurusan (HMJ) se-PNJ, serta mengelola publikasi media partner dan pers rilis resmi BEM PNJ.",
         proker: null,
         agenda: [
           {
-            nama: "Info Beasiswa Terpadu",
+            nama: "Forum Komunikasi Jurusan (FKJ)",
             deskripsi:
-              "Penyebaran informasi beasiswa dari pihak kampus maupun swasta.",
+              "Forum koordinasi rutin antara BEM dan seluruh HMJ se-PNJ untuk pertukaran timeline kegiatan, penyelarasan program kerja, dan evaluasi sinergi organisasi kemahasiswaan.",
           },
           {
-            nama: "Bantuan Sembako Rantau",
+            nama: "SERASA (Seribu Satu Cerita Mahasiswa)",
             deskripsi:
-              "Penyaluran bahan pokok untuk mahasiswa rantau yang membutuhkan.",
+              "Program podcast interaktif BEM PNJ yang mengupas inspirasi mahasiswa berprestasi, kisah alumni (KSATRIA), ormawa (O-Talks), dan cerita curahan mahasiswa (CEMAS).",
           },
           {
-            nama: "Cek Kesehatan Gratis",
+            nama: "BOTG (BEM On The Go)",
             deskripsi:
-              "Bekerja sama dengan Poliklinik PNJ untuk cek tensi dan gula darah.",
+              "Publikasi konten interaktif, infografis, dan video informatif yang menyajikan fakta unik serta berita terpercaya seputar kehidupan kampus PNJ.",
+          },
+          {
+            nama: "Media Partner",
+            deskripsi:
+              "Penyediaan wadah kemitraan publikasi kegiatan bagi Ormawa internal PNJ maupun pihak eksternal melalui kanal komunikasi resmi BEM PNJ.",
           },
         ],
       },
     ],
   };
 
-  return <TemplateBidang data={dataKemas} />;
+  return <TemplateBidang data={dataKominfo} />;
 };
 
 export default Kominfo;

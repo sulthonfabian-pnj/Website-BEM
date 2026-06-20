@@ -156,7 +156,8 @@ export default function StructureSidebar() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-[100] p-4 bg-blue-600 text-white rounded-full shadow-2xl md:hidden hover:bg-blue-700 transition-all active:scale-95"
+        aria-label={isOpen ? "Tutup menu struktur organisasi" : "Buka menu struktur organisasi"}
+        className="fixed bottom-20 right-6 z-[100] p-4 bg-blue-600 text-white rounded-full shadow-2xl md:hidden hover:bg-blue-700 transition-all active:scale-95"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
@@ -177,9 +178,15 @@ export default function StructureSidebar() {
           border-r border-slate-100 overflow-y-auto custom-scrollbar p-6 md:py-8
         `}
       >
-        <div className="space-y-0">
+        <div className="space-y-6">
           {menuData.map((group, index) => (
-            <div key={index}>
+            <div key={index} className="space-y-2">
+              <h3 
+                className="text-[10px] font-black text-[#5399EF] tracking-[0.25em] uppercase pl-3"
+                style={{ fontFamily: "'Syne', sans-serif" }}
+              >
+                {group.title}
+              </h3>
               <ul className="space-y-1">
                 {group.items.map((item) => (
                   <li key={item.id}>

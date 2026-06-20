@@ -32,7 +32,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Berita & Kajian", href: "/posts" },
   { label: "Struktur Organisasi", href: "/struktur-organisasi" },
-  { label: "Docs", href: "#", hasDropdown: true },
+  { label: "Portal & Info", href: "#", hasDropdown: true },
 ];
 
 const MenuIcon = () => (
@@ -82,6 +82,10 @@ export default function Navbar({ onSearchOpen }) {
 
   const location = useLocation();
   const navigate = useNavigate();
+
+  const hasDarkHeader = ["/", "/posts", "/student-links", "/prestasi"].includes(location.pathname);
+  const textColor = (scrolled || !hasDarkHeader) ? "#01002A" : "#ffffff";
+  const brandSubColor = (scrolled || !hasDarkHeader) ? "#5399EF" : "rgba(255,255,255,0.7)";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -166,15 +170,15 @@ export default function Navbar({ onSearchOpen }) {
           </div>
           <div className="flex flex-col justify-center">
             <div
-              className="font-black text-[#01002A] text-sm sm:text-base leading-none"
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              className="font-black text-sm sm:text-base leading-none transition-colors duration-300"
+              style={{ fontFamily: "'Syne', sans-serif", color: textColor }}
             >
               BEM PNJ
             </div>
             <div
-              className="text-[10px] sm:text-xs md:text-sm leading-none mt-1 font-medium"
+              className="text-[10px] sm:text-xs md:text-sm leading-none mt-1 font-medium transition-colors duration-300"
               style={{
-                color: "#5399EF",
+                color: brandSubColor,
                 fontFamily: "'DM Sans', sans-serif",
               }}
             >
@@ -199,7 +203,7 @@ export default function Navbar({ onSearchOpen }) {
                     style={{
                       fontFamily: "'Syne', sans-serif",
                       letterSpacing: "0.03em",
-                      color: dropdownOpen ? "#5399EF" : "#01002A",
+                      color: dropdownOpen ? "#5399EF" : textColor,
                     }}
                   >
                     {link.label}
@@ -263,7 +267,7 @@ export default function Navbar({ onSearchOpen }) {
                 style={{
                   fontFamily: "'Syne', sans-serif",
                   letterSpacing: "0.03em",
-                  color: isActive ? "#5399EF" : "#01002A",
+                  color: isActive ? "#5399EF" : textColor,
                 }}
               >
                 {link.label}
@@ -282,26 +286,9 @@ export default function Navbar({ onSearchOpen }) {
         {/* ACTION BUTTONS */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
-            onClick={onSearchOpen}
-            className="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95"
-            style={{
-              fontFamily: "'Syne', sans-serif",
-              color: "#5399EF",
-              background: "rgba(83,153,239,0.08)",
-              border: "1px solid rgba(83,153,239,0.2)",
-            }}
-          >
-            <SearchIcon />
-            <span className="hidden sm:inline text-xs">Cari</span>
-            <kbd className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded-md" style={{ background: "rgba(83,153,239,0.12)", color: "#5399EF", border: "1px solid rgba(83,153,239,0.2)" }}>
-              ⌘K
-            </kbd>
-          </button>
-
-          <button
             onClick={() => setMobileOpen((v) => !v)}
             className="lg:hidden p-2 rounded-xl transition-all duration-200 hover:bg-[#5399EF]/10"
-            style={{ color: "#01002A" }}
+            style={{ color: textColor }}
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>

@@ -9,6 +9,7 @@ const PER_PAGE_OPTIONS = [10, 20, 50];
 function PrestasiPage() {
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [filterLevel, setFilterLevel] = useState("");
   const [perPage, setPerPage] = useState(10);
   const [page, setPage] = useState(1);
 
@@ -20,12 +21,14 @@ function PrestasiPage() {
     return () => clearTimeout(t);
   }, [searchInput]);
 
+  const combinedSearch = [debouncedSearch, filterLevel].filter(Boolean).join(" ");
+
   // HARCODED: Parameter kategori diset "Prestasi" secara permanen
   const queryParams = {
     page,
     per_page: perPage,
     category: "Prestasi",
-    ...(debouncedSearch && { search: debouncedSearch }),
+    ...(combinedSearch && { search: combinedSearch }),
   };
 
   const { data, isLoading, isError } = usePosts(queryParams);
@@ -57,87 +60,90 @@ function PrestasiPage() {
 
   return (
     <GuestLayouts>
-      <div className="min-h-screen bg-white">
-        <div className="pt-28 pb-6" style={{ background: "#ffffff" }}>
-          <div className="max-w-7xl mx-auto px-5 md:px-0">
+      <div className="min-h-screen bg-[#f8fafc]">
+        {/* Banner Section */}
+        <div className="pt-32 pb-12 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #01002A 0%, #070e24 100%)" }}>
+          {/* SVG Mesh Grid */}
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H0V0zm0 0v40h2V0H0z' fill='%23ffffff' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`
+          }} />
+          
+          {/* Glowing blur */}
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
             {/* Judul & Search Box */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
+                <span className="text-xs font-black tracking-[0.2em] uppercase text-[#5399EF] block mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
+                  Apresiasi & Prestasi
+                </span>
                 <h1
-                  className="text-4xl md:text-5xl font-black text-[#01002A]"
+                  className="text-4xl md:text-5xl font-black text-white"
                   style={{ fontFamily: "'Syne', sans-serif" }}
                 >
                   Prestasi <span style={{ color: "#5399EF" }}>Mahasiswa</span>
                 </h1>
                 <p
-                  className="text-sm mt-2 text-slate-500"
+                  className="text-sm mt-2 text-blue-100/70"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   Jejak langkah membanggakan dari mahasiswa PNJ.
                 </p>
               </div>
 
-              {/* Kotak Pencarian */}
-              <div className="w-full md:w-[320px] relative shrink-0">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                  <Search size={16} className="text-slate-400" />
-                </div>
-                <input
-                  type="text"
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Cari prestasi..."
-                  className="w-full pl-10 pr-10 py-3 md:py-2.5 rounded-2xl md:rounded-xl text-sm outline-none border transition-all bg-[#f7f9fc] focus:bg-white focus:ring-4"
+              {/* Kotak Pencarian & Filter */}
+              <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
+                {/* Dropdown Filter */}
+                <select
+                  value={filterLevel}
+                  onChange={(e) => {
+                    setFilterLevel(e.target.value);
+                    setPage(1);
+                  }}
+                  className="w-full sm:w-[150px] px-4 py-3 md:py-2.5 rounded-2xl md:rounded-xl text-sm outline-none border transition-all bg-white/10 text-white border-white/15 cursor-pointer focus:bg-white focus:text-[#01002A]"
                   style={{
                     fontFamily: "'DM Sans', sans-serif",
-                    color: "#01002A",
-                    borderColor: "rgba(1,0,42,0.07)",
                   }}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = "#5399EF";
-                    e.target.style.boxShadow = "0 0 0 4px rgba(83,153,239,0.1)";
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = "rgba(1,0,42,0.07)";
-                    e.target.style.boxShadow = "none";
-                  }}
-                />
-                {searchInput && (
-                  <button
-                    onClick={() => setSearchInput("")}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 transition-colors"
-                  >
-                    <X size={16} />
-                  </button>
-                )}
+                >
+                  <option value="" className="text-[#01002A]">Semua Tingkat</option>
+                  <option value="Internasional" className="text-[#01002A]">Internasional</option>
+                  <option value="Nasional" className="text-[#01002A]">Nasional</option>
+                  <option value="Provinsi" className="text-[#01002A]">Provinsi</option>
+                  <option value="Regional" className="text-[#01002A]">Regional / Kota</option>
+                </select>
+
+                {/* Kotak Pencarian */}
+                <div className="w-full sm:w-[240px] relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <Search size={16} className="text-[#5399EF]" />
+                  </div>
+                  <input
+                    type="text"
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    placeholder="Cari prestasi..."
+                    className="w-full pl-10 pr-10 py-3 md:py-2.5 rounded-2xl md:rounded-xl text-sm outline-none border border-white/15 bg-white/10 text-white placeholder:text-slate-400 focus:bg-white focus:text-[#01002A] focus:border-[#5399EF] focus:ring-4 focus:ring-blue-500/10 transition-all"
+                    style={{
+                      fontFamily: "'DM Sans', sans-serif",
+                    }}
+                  />
+                  {searchInput && (
+                    <button
+                      onClick={() => setSearchInput("")}
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-200 transition-colors"
+                    >
+                      <X size={16} />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-
-            {debouncedSearch && (
-              <p
-                className="text-xs mt-4 text-slate-500"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Menampilkan hasil untuk{" "}
-                <span className="font-semibold" style={{ color: "#5399EF" }}>
-                  "{debouncedSearch}"
-                </span>
-              </p>
-            )}
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-5 md:px-0">
-          <div
-            className="h-px mt-2"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(83,153,239,0.3) 0%, transparent 100%)",
-            }}
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto pt-8 pb-24 px-5 md:px-0">
+        {/* Content Section */}
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
           {isLoading && (
             <div className="py-20 flex flex-col items-center gap-3">
               <div

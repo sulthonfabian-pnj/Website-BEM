@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import GuestLayouts from "../../components/layout/GuestLayout";
 import { usePosts } from "../../hooks/usePosts";
 import PostCard from "../../components/PostCard";
@@ -15,6 +16,7 @@ const CATEGORIES = [
 const PER_PAGE_OPTIONS = [10, 20, 50];
 
 function PostPage() {
+  const navigate = useNavigate();
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -65,18 +67,31 @@ function PostPage() {
 
   return (
     <GuestLayouts>
-      <div className="min-h-screen bg-white">
-        <div className="pt-28 pb-6" style={{ background: "#ffffff" }}>
-          <div className="max-w-7xl mx-auto px-5 md:px-0">
+      <div className="min-h-screen bg-[#f8fafc]">
+        <div className="pt-32 pb-12 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #01002A 0%, #070e24 100%)" }}>
+          {/* SVG Mesh Grid */}
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H0V0zm0 0v40h2V0H0z' fill='%23ffffff' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`
+          }} />
+          
+          {/* Glowing blur */}
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
+            <div className="mb-6">
+              <span className="text-xs font-black tracking-[0.2em] uppercase text-[#5399EF] block mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>
+                Pusat Publikasi
+              </span>
+              <h1 className="text-3xl md:text-4xl font-black text-white" style={{ fontFamily: "'Syne', sans-serif" }}>
+                Berita & <span className="text-[#5399EF]">Kajian Resmi</span>
+              </h1>
+            </div>
+
             {/* BAGIAN ATAS: FILTER & SEARCH */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               {/* Filter Kategori */}
               <div
-                className="flex flex-wrap gap-2 items-center p-2 rounded-2xl w-full md:w-auto"
-                style={{
-                  background: "#f7f9fc",
-                  border: "1.5px solid rgba(1,0,42,0.07)",
-                }}
+                className="flex flex-wrap gap-2 items-center p-2 rounded-2xl w-full md:w-auto bg-white/5 border border-white/10"
               >
                 {CATEGORIES.map(({ value, label, icon }) => {
                   const active = category === value;
@@ -90,11 +105,10 @@ function PostPage() {
                       className="inline-flex flex-1 md:flex-none justify-center items-center gap-1.5 px-3.5 py-2 md:py-1.5 rounded-xl md:rounded-full text-xs font-bold transition-all duration-200"
                       style={{
                         fontFamily: "'Syne',sans-serif",
-                        color: active ? "#fff" : "rgba(1,0,42,0.55)",
-                        background: active ? "#01002A" : "transparent",
-                        border: active ? "none" : "1.5px solid transparent",
+                        color: active ? "#01002A" : "rgba(255,255,255,0.7)",
+                        background: active ? "#fff" : "transparent",
                         boxShadow: active
-                          ? "0 3px 12px rgba(1,0,42,0.18)"
+                          ? "0 3px 12px rgba(255,255,255,0.18)"
                           : "none",
                       }}
                     >
@@ -115,17 +129,15 @@ function PostPage() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Cari postingan..."
-                  className="w-full pl-10 pr-10 py-3 md:py-2.5 rounded-2xl md:rounded-xl text-sm outline-none border transition-all bg-[#f7f9fc] focus:bg-white focus:border-[#5399EF] focus:ring-4 focus:ring-blue-500/10"
+                  className="w-full pl-10 pr-10 py-3 md:py-2.5 rounded-2xl md:rounded-xl text-sm outline-none border border-white/15 bg-white/10 text-white placeholder:text-slate-400 focus:bg-white focus:text-[#01002A] focus:border-[#5399EF] focus:ring-4 focus:ring-blue-500/10 transition-all"
                   style={{
                     fontFamily: "'DM Sans', sans-serif",
-                    color: "#01002A",
-                    borderColor: "rgba(1,0,42,0.07)",
                   }}
                 />
                 {searchInput && (
                   <button
                     onClick={() => setSearchInput("")}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 transition-colors"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-200 transition-colors"
                   >
                     <X size={16} />
                   </button>
@@ -135,17 +147,18 @@ function PostPage() {
 
             {debouncedSearch && (
               <p
-                className="text-xs mt-4 text-slate-500"
+                className="text-xs mt-4 text-blue-200/80"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
                 Menampilkan hasil untuk{" "}
-                <span className="font-semibold text-[#5399EF]">
+                <span className="font-semibold text-white">
                   "{debouncedSearch}"
                 </span>
               </p>
             )}
           </div>
         </div>
+
 
         <div className="max-w-7xl mx-auto px-5 md:px-0">
           <div
@@ -203,24 +216,141 @@ function PostPage() {
           {!isLoading && !isError && (
             <div>
               {posts.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {posts.map((post, index) => (
-                    <PostCard
-                      key={post.id || post.slug}
-                      post={{
-                        title: post.title,
-                        slug: post.slug,
-                        desc: post.short_description,
-                        author: post.creator_name || "Admin",
-                        date: formatDate(post.created_at),
-                        category: post.category,
-                        thumbnail: post.thumbnail,
-                        status: post.status,
-                      }}
-                      index={index}
-                    />
-                  ))}
-                </div>
+                (page === 1 && !debouncedSearch && category === "All") ? (
+                  <div className="space-y-12">
+                    {/* Top Section: News Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                      {/* Left: Featured Post */}
+                      <div className="lg:col-span-7 flex flex-col">
+                        {(() => {
+                          const featured = posts[0];
+                          return (
+                            <div
+                              onClick={() => navigate(`/posts/${featured.slug}`)}
+                              className="group cursor-pointer flex flex-col h-full bg-white border border-slate-100/60 rounded-[2rem] overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                            >
+                              <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden relative">
+                                <img
+                                  src={featured.thumbnail || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=60&w=800"}
+                                  alt={featured.title}
+                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                  onError={(e) => {
+                                    e.target.src = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=60&w=800";
+                                  }}
+                                />
+                                <span className="absolute top-4 left-4 bg-[#01002A] text-white text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-xl font-syne">
+                                  {featured.category === 'Orasi' ? 'Kajian' : featured.category}
+                                </span>
+                              </div>
+                              <div className="p-6 md:p-8 flex flex-col flex-1">
+                                <div className="text-slate-400 text-xs font-semibold mb-3 flex items-center gap-2 font-dm">
+                                  <span>{featured.creator_name || "BEM PNJ"}</span>
+                                  <span>•</span>
+                                  <span>{formatDate(featured.created_at)}</span>
+                                </div>
+                                <h3 className="text-2xl md:text-3xl font-black text-[#01002A] mb-4 group-hover:text-[#5399EF] transition-colors leading-tight font-syne">
+                                  {featured.title}
+                                </h3>
+                                <p className="text-slate-500 text-sm md:text-base leading-relaxed font-dm mb-6 flex-1 line-clamp-3">
+                                  {featured.excerpt || "Baca kajian dan informasi selengkapnya terkait publikasi resmi BEM PNJ."}
+                                </p>
+                                <span className="text-sm font-bold text-[#5399EF] group-hover:translate-x-1.5 transition-transform inline-flex items-center gap-2 font-syne">
+                                  Baca Selengkapnya 
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })()}
+                      </div>
+
+                      {/* Right: 4 smaller posts */}
+                      <div className="lg:col-span-5 flex flex-col gap-4">
+                        <h3 className="text-xs font-black text-[#01002A] uppercase tracking-[0.2em] mb-2 font-syne flex items-center gap-2">
+                          <span>⚡</span> Berita Terbaru Lainnya
+                        </h3>
+                        {posts.slice(1, 5).map((post, idx) => (
+                          <div
+                            key={post.id}
+                            onClick={() => navigate(`/posts/${post.slug}`)}
+                            className="group cursor-pointer flex gap-4 p-4 bg-white hover:bg-slate-50/30 border border-slate-100/60 rounded-2xl transition-all duration-300 hover:shadow-md"
+                          >
+                            <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-slate-100 rounded-xl overflow-hidden relative">
+                              <img
+                                src={post.thumbnail || "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=60&w=400"}
+                                alt={post.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onError={(e) => {
+                                  e.target.src = "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=60&w=400";
+                                }}
+                              />
+                            </div>
+                            <div className="flex flex-col justify-between py-1 flex-1">
+                              <div>
+                                <div className="flex items-center gap-2 text-[10px] sm:text-xs font-bold text-[#5399EF] uppercase tracking-wide font-syne mb-1">
+                                  <span>{post.category === 'Orasi' ? 'Kajian' : post.category}</span>
+                                  <span className="text-slate-300">•</span>
+                                  <span className="text-slate-400 font-medium normal-case font-dm">{formatDate(post.created_at)}</span>
+                                </div>
+                                <h4 className="text-sm sm:text-base font-extrabold text-[#01002A] group-hover:text-[#5399EF] transition-colors line-clamp-2 leading-snug font-syne">
+                                  {post.title}
+                                </h4>
+                              </div>
+                              <span className="text-xs font-bold text-[#01002A] group-hover:text-[#5399EF] inline-flex items-center gap-1 font-syne">
+                                Baca Berita 
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Section: Remaining Posts */}
+                    {posts.length > 5 && (
+                      <div className="space-y-6 pt-10 border-t border-slate-100">
+                        <h3 className="text-xl font-black text-[#01002A] font-syne">Arsip Berita & Kajian</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                          {posts.slice(5).map((post, index) => (
+                            <PostCard
+                              key={post.id || post.slug}
+                              post={{
+                                title: post.title,
+                                slug: post.slug,
+                                desc: post.short_description,
+                                author: post.creator_name || "Admin",
+                                date: formatDate(post.created_at),
+                                category: post.category,
+                                thumbnail: post.thumbnail,
+                                status: post.status,
+                              }}
+                              index={index}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {posts.map((post, index) => (
+                      <PostCard
+                        key={post.id || post.slug}
+                        post={{
+                          title: post.title,
+                          slug: post.slug,
+                          desc: post.short_description,
+                          author: post.creator_name || "Admin",
+                          date: formatDate(post.created_at),
+                          category: post.category,
+                          thumbnail: post.thumbnail,
+                          status: post.status,
+                        }}
+                        index={index}
+                      />
+                    ))}
+                  </div>
+                )
               ) : (
                 <div
                   className="mt-4 py-20 flex flex-col items-center gap-3 rounded-2xl text-center"

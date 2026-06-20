@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { Loader2, Calendar, MapPin, ExternalLink } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { usePosts } from "../../hooks/usePosts";
-import PostCard from "../../components/PostCard";
 
 export default function Events() {
+  const navigate = useNavigate();
   const {
     data: responseData,
     isLoading,
@@ -27,147 +28,163 @@ export default function Events() {
       const endDate = new Date(eventDateObj.getTime() + 10 * MS_PER_DAY);
 
       let eventStatus = "Akan Datang";
-
       if (now >= eventDateObj && now <= endDate) {
         eventStatus = "Sedang Berjalan";
       } else if (now > endDate) {
         eventStatus = "Selesai";
       }
 
+      // Parse Date components
+      const day = eventDateObj.getDate().toString().padStart(2, "0");
+      const month = eventDateObj.toLocaleDateString("id-ID", { month: "short" }).toUpperCase();
+      const year = eventDateObj.getFullYear();
+      const time = eventDateObj.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+
       return {
         id: post.id,
         slug: post.slug,
         title: post.title,
         desc: post.short_description || "Tidak ada deskripsi singkat.",
-        date: post.event_date || "Tanggal belum ditentukan",
+        dateStr: post.event_date || "Tanggal belum ditentukan",
+        day,
+        month,
+        year,
+        time,
         category: post.category,
-        thumbnail: post.thumbnail,
         author: post.creator_name || "BEM PNJ",
         status: eventStatus,
         eventDateObj: eventDateObj,
       };
     })
-    .filter((e) => e.status !== "Selesai")
+    .filter((e) => e.status !== "Selesai") // Hanya tampilkan yang akan datang atau sedang berjalan
     .sort((a, b) => a.eventDateObj - b.eventDateObj);
-
-  const ongoing = mappedEvents.filter((e) => e.status === "Sedang Berjalan");
-  const upcoming = mappedEvents.filter((e) => e.status === "Akan Datang");
 
   return (
     <section
       id="events"
-      className="py-24 relative"
-      style={{ background: "#f7f9fc" }}
+      className="py-24 bg-white"
     >
-      <div
-        className="absolute top-0 left-0 right-0 overflow-hidden leading-none"
-        style={{ height: 60 }}
-      >
-        <svg
-          viewBox="0 0 1440 60"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-        >
-          <path d="M0,0 C360,60 1080,60 1440,0 L1440,0 L0,0 Z" fill="#ffffff" />
-        </svg>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-5 md:px-0">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-16 md:flex md:items-end md:justify-between text-center md:text-left"
         >
-          <div
-            className="text-xs font-bold tracking-[0.18em] uppercase mb-3"
-            style={{ fontFamily: "'Syne', sans-serif", color: "#5399EF" }}
-          >
-            Program Kerja
+          <div className="max-w-2xl">
+            <span
+              className="text-xs font-black tracking-[0.2em] uppercase text-[#000097] block mb-3"
+              style={{ fontFamily: "'Syne', sans-serif" }}
+            >
+              Agenda Terdekat
+            </span>
+            <h2
+              className="text-4xl md:text-5xl font-black text-[#000033] leading-tight"
+              style={{ fontFamily: "'Syne', sans-serif" }}
+            >
+              Kalender Kegiatan <span className="text-[#000097]">IKM PNJ</span>
+            </h2>
           </div>
-          <h2
-            className="text-4xl sm:text-5xl font-black mb-3"
-            style={{ fontFamily: "'Syne', sans-serif", color: "#01002A" }}
-          >
-            Events <span style={{ color: "#5399EF" }}>BEM PNJ</span>
-          </h2>
           <p
-            style={{
-              color: "rgba(1,0,42,0.5)",
-              fontFamily: "'DM Sans', sans-serif",
-              maxWidth: 480,
-            }}
+            className="text-slate-500 text-sm md:text-base leading-relaxed mt-4 md:mt-0 md:max-w-md"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
-            Event yang sedang berjalan dan yang akan segera hadir dari Badan
-            Eksekutif Mahasiswa PNJ.
+            Pantau linimasa program kerja BEM PNJ dan pastikan kamu tidak melewatkan momentum kolaborasi di kampus.
           </p>
         </motion.div>
 
         {isLoading && (
-          <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#5399EF]">
-            <Loader2 className="animate-spin" size={40} />
-            <p className="font-medium text-slate-500 text-sm">
-              Memuat data event...
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#000097]">
+            <Loader2 className="animate-spin" size={32} />
+            <p className="font-semibold text-slate-500 text-xs font-dm">
+              Memuat data agenda...
             </p>
           </div>
         )}
 
         {isError && (
-          <div className="py-20 text-center text-red-500 font-medium">
-            Gagal memuat event. Silakan coba beberapa saat lagi.
+          <div className="py-20 text-center text-red-500 font-bold font-dm">
+            Gagal memuat agenda kegiatan. Silakan coba beberapa saat lagi.
           </div>
         )}
 
-        {!isLoading && !isError && ongoing.length > 0 && (
-          <div className="mb-14">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span
-                className="text-xs font-bold tracking-widest uppercase"
-                style={{ color: "#16a34a", fontFamily: "'Syne', sans-serif" }}
+        {!isLoading && !isError && mappedEvents.length > 0 && (
+          <div className="flex flex-col gap-5">
+            {mappedEvents.map((event, idx) => (
+              <motion.div
+                key={event.id}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.05, duration: 0.4 }}
+                onClick={() => navigate(`/posts/${event.slug}`)}
+                className="group cursor-pointer bg-white border border-slate-100 hover:border-blue-100/80 rounded-[2rem] p-5 md:p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row items-start sm:items-center gap-6"
               >
-                Sedang Berjalan
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {ongoing.map((e, i) => (
-                <PostCard key={e.id} post={e} index={i} />
-              ))}
-            </div>
+                {/* Left Side: Date Box */}
+                <div className="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col items-center justify-center group-hover:bg-[#01002A] group-hover:border-[#01002A] transition-all duration-300">
+                  <span 
+                    className="text-2xl md:text-3xl font-black text-[#01002A] leading-none group-hover:text-white transition-colors"
+                    style={{ fontFamily: "'Syne', sans-serif" }}
+                  >
+                    {event.day}
+                  </span>
+                  <span 
+                    className="text-[9px] md:text-xs font-extrabold text-[#5399EF] tracking-widest mt-1 leading-none"
+                    style={{ fontFamily: "'Syne', sans-serif" }}
+                  >
+                    {event.month}
+                  </span>
+                </div>
+
+                {/* Middle: Event Info */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className={`text-[9px] md:text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                      event.status === "Sedang Berjalan" 
+                        ? "bg-green-50 text-green-600 border border-green-100" 
+                        : "bg-blue-50 text-[#5399EF] border border-blue-100"
+                    }`}>
+                      {event.status}
+                    </span>
+                    <span className="text-[10px] text-slate-400 font-bold font-dm">
+                      {event.year}
+                    </span>
+                  </div>
+                  <h3 
+                    className="text-lg md:text-xl font-black text-[#01002A] leading-snug mb-2 group-hover:text-[#5399EF] transition-colors truncate"
+                    style={{ fontFamily: "'Syne', sans-serif" }}
+                  >
+                    {event.title}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 font-semibold font-dm">
+                    <div className="flex items-center gap-1.5">
+                      <Calendar size={14} />
+                      <span>{event.time}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <MapPin size={14} />
+                      <span>Aula Utama PNJ / Hybrid</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Action Button */}
+                <div className="flex-shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
+                  <span className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-[#5399EF] bg-blue-50/80 group-hover:bg-[#5399EF] group-hover:text-white border border-blue-100 group-hover:border-[#5399EF] transition-all duration-300 w-full sm:w-auto font-syne">
+                    Detail Kegiatan
+                    <ExternalLink size={13} />
+                  </span>
+                </div>
+              </motion.div>
+            ))}
           </div>
         )}
 
-        {!isLoading && !isError && upcoming.length > 0 && (
-          <div>
-            <div className="flex items-center gap-2 mb-6">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ background: "#5399EF" }}
-              />
-              <span
-                className="text-xs font-bold tracking-widest uppercase"
-                style={{ color: "#5399EF", fontFamily: "'Syne', sans-serif" }}
-              >
-                Akan Datang
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {upcoming.map((e, i) => (
-                <PostCard key={e.id} post={e} index={i} />
-              ))}
-            </div>
+        {!isLoading && !isError && mappedEvents.length === 0 && (
+          <div className="py-16 text-center text-slate-400 font-semibold border-2 border-dashed border-slate-200 rounded-3xl bg-white/50 font-dm">
+            Belum ada agenda terdekat dalam waktu dekat.
           </div>
         )}
-
-        {!isLoading &&
-          !isError &&
-          ongoing.length === 0 &&
-          upcoming.length === 0 && (
-            <div className="py-20 text-center text-slate-400 font-medium border-2 border-dashed border-slate-200 rounded-2xl bg-white/50">
-              Belum ada event yang akan datang atau sedang berjalan.
-            </div>
-          )}
       </div>
     </section>
   );

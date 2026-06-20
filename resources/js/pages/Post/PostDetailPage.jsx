@@ -58,76 +58,81 @@ export default function PostDetailPage() {
 
   return (
     <GuestLayouts>
-      <article className="min-h-screen pt-24 pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <button
-          onClick={() => navigate("/posts")}
-          className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#5399EF] transition-colors mb-8"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          &larr; Kembali
-        </button>
+      <div className="min-h-screen bg-[#f8fafc] pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <button
+            onClick={() => navigate("/posts")}
+            className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#5399EF] transition-colors mb-8 cursor-pointer outline-none"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            &larr; Kembali
+          </button>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="flex flex-wrap items-center gap-4 mb-6">
-            <span
-              className="inline-flex items-center gap-2 text-sm font-bold px-4 py-1.5 rounded-full"
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                color: theme.color,
-                background: theme.bg,
-              }}
+          <article className="bg-white rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-100/50 p-6 sm:p-10 md:p-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
             >
-              {theme.icon}{" "}
-              {post.category === "Orasi" ? "Kajian" : post.category}
-            </span>
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <span
+                  className="inline-flex items-center gap-2 text-sm font-bold px-4 py-1.5 rounded-full"
+                  style={{
+                    fontFamily: "'Syne', sans-serif",
+                    color: theme.color,
+                    background: theme.bg,
+                  }}
+                >
+                  {theme.icon}{" "}
+                  {post.category === "Orasi" ? "Kajian" : post.category}
+                </span>
 
-            <span className="text-sm text-gray-400 font-medium">
-              • Dipublikasikan pada {post.created_at}
-            </span>
+                <span className="text-sm text-slate-400 font-medium">
+                  • Dipublikasikan pada {post.created_at}
+                </span>
 
-            {post.event_date && (
-              <span className="text-sm font-bold text-[#10b981] bg-[#10b981]/10 px-3 py-1 rounded-md">
-                Acara: {post.event_date}
-              </span>
+                {post.event_date && (
+                  <span className="text-sm font-bold text-[#10b981] bg-[#10b981]/10 px-3 py-1 rounded-md">
+                    Acara: {post.event_date}
+                  </span>
+                )}
+              </div>
+
+              <h1
+                className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-8"
+                style={{ fontFamily: "'Syne', sans-serif", color: "#01002A" }}
+              >
+                {post.title}
+              </h1>
+            </motion.div>
+
+            {post.thumbnail && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2, duration: 0.5 }}
+                className="w-full aspect-[21/9] rounded-2xl overflow-hidden mb-12 shadow-md shadow-slate-100"
+              >
+                <img
+                  src={post.thumbnail}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
             )}
-          </div>
 
-          <h1
-            className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-8"
-            style={{ fontFamily: "'Syne', sans-serif", color: "#01002A" }}
-          >
-            {post.title}
-          </h1>
-        </motion.div>
-
-        {post.thumbnail && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="w-full aspect-[21/9] rounded-3xl overflow-hidden mb-12 shadow-xl shadow-gray-200/50"
-          >
-            <img
-              src={post.thumbnail}
-              alt={post.title}
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        )}
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="bg-white"
-        >
-          <BlockNoteRenderer content={post.content} />
-        </motion.div>
-      </article>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="bg-white"
+            >
+              <BlockNoteRenderer content={post.content} />
+            </motion.div>
+          </article>
+        </div>
+      </div>
     </GuestLayouts>
   );
+
 }

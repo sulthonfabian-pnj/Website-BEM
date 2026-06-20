@@ -40,6 +40,7 @@ const CONTACT_OPTIONS = [
     title: "WhatsApp BEM PNJ",
     desc: "Chat langsung dengan pengurus",
     icon: <WaIcon />,
+    url: "https://wa.me/6281290000000?text=Halo%20Advokasi%20BEM%20PNJ,%20saya%20ingin%20menyampaikan%20aspirasi...",
   },
 ];
 
@@ -156,7 +157,7 @@ const RuangAdvok = () => {
   };
 
   return (
-    <section className="bg-white py-20 lg:py-32 overflow-hidden" id="aspirasi">
+    <section className="py-20 lg:py-32 overflow-hidden" id="aspirasi" style={{ background: "linear-gradient(135deg, #000022 0%, #000055 100%)" }}>
       <ToastContainer position="top-right" autoClose={3000} />
 
       <div className="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -168,7 +169,7 @@ const RuangAdvok = () => {
         >
           <div className="flex items-center gap-3 mb-5">
             <span
-              className="text-blue-400 text-xs font-bold tracking-[0.2em] uppercase"
+              className="text-[#f9d506] text-xs font-bold tracking-[0.2em] uppercase"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
               Aspirasi Mahasiswa
@@ -176,7 +177,7 @@ const RuangAdvok = () => {
           </div>
 
           <h2
-            className="text-4xl md:text-5xl text-slate-900 mb-6 leading-tight font-black"
+            className="text-4xl md:text-5xl text-white mb-6 leading-tight font-black"
             style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Ada yang ingin
@@ -185,7 +186,7 @@ const RuangAdvok = () => {
           </h2>
 
           <p
-            className="text-slate-600 text-sm md:text-base leading-relaxed mb-10"
+            className="text-blue-100/70 text-sm md:text-base leading-relaxed mb-10"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             Kami adalah simpul aspirasi mahasiswa PNJ. Setiap masukan, keluhan,
@@ -197,35 +198,38 @@ const RuangAdvok = () => {
             {CONTACT_OPTIONS.map((contact) => (
               <a
                 key={contact.id}
-                href="#"
-                className="group flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 hover:border-slate-300 transition-all duration-300"
+                href={contact.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-white/20 transition-all duration-300"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
+                  <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white border border-white/10">
                     {contact.icon}
                   </div>
                   <div>
                     <h4
-                      className="text-slate-800 text-sm font-bold group-hover:text-blue-600 transition-colors"
+                      className="text-white text-sm font-bold group-hover:text-[#f9d506] transition-colors"
                       style={{ fontFamily: "'Syne', sans-serif" }}
                     >
                       {contact.title}
                     </h4>
                     <p
-                      className="text-slate-500 text-xs mt-0.5"
+                      className="text-blue-100/50 text-xs mt-0.5"
                       style={{ fontFamily: "'DM Sans', sans-serif" }}
                     >
                       {contact.desc}
                     </p>
                   </div>
                 </div>
-                <div className="text-slate-400 group-hover:text-blue-600 transition-colors">
+                <div className="text-white/40 group-hover:text-[#f9d506] transition-colors">
                   <ChevronRight />
                 </div>
               </a>
             ))}
           </div>
         </motion.div>
+
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -235,7 +239,7 @@ const RuangAdvok = () => {
         >
           <div className="flex items-center gap-3 mb-8">
             <h3
-              className="text-xl text-[#01002A] italic font-bold tracking-tight text-blue-500"
+              className="text-xl italic font-bold tracking-tight text-[#000097]"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
               Form Aspirasi & Masukan
@@ -308,7 +312,7 @@ const RuangAdvok = () => {
                 value={pesan}
                 placeholder="Tuliskan aspirasi, keluhan, atau ide-idemu di sini..."
                 onChange={(e) => setPesan(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-blue-500/50 outline-none transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-[#000097]/50 outline-none transition-all resize-none"
               ></textarea>
             </div>
 
@@ -318,7 +322,7 @@ const RuangAdvok = () => {
                 id="anonim"
                 checked={isAnonim}
                 onChange={(e) => setIsAnonim(e.target.checked)}
-                className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                className="w-4 h-4 rounded border-gray-300 text-[#000097] focus:ring-[#000097] cursor-pointer"
               />
               <label
                 htmlFor="anonim"
@@ -331,7 +335,7 @@ const RuangAdvok = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/30 transition-all active:scale-[0.98] mt-2 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full bg-[#000097] hover:bg-[#000077] text-white font-bold py-4 rounded-xl shadow-lg shadow-[#000097]/30 transition-all active:scale-[0.98] mt-2 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
               {loading ? (

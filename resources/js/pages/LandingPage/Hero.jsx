@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCards } from "swiper/modules";
@@ -9,48 +10,56 @@ import "swiper/css/effect-cards";
 
 const dummyEvents = [
   {
-    id: "019d2cc4-efcc-7128-b471-e246240e55b8",
-    title: "PNJ Sci-Tech Festival 2026",
-    slug: "pnj-sci-tech-2026",
-    category: "Event",
+    id: "proker-pena",
+    title: "PENA (Pekan Edukasi & Penalaran)",
+    slug: "pena-pnj-2026",
+    category: "Keilmuan",
     status: "Published",
-    thumbnail: "https://via.placeholder.com/150",
-    event_date: "15 May 2026 08:00",
-    short_description: "Festival teknologi terbesar di PNJ.",
-    creator_name: "Admin BEM",
+    event_date: "2026-09-10T08:00:00",
+    short_description: "Kompetisi ilmiah tingkat nasional (KTI, Essay, Infografis, Business Plan) & Seminar Nasional.",
+    creator_name: "Dept. Penalaran & Keilmuan",
+    location: "Auditorium Perpustakaan PNJ",
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/bk#penalaran"
   },
   {
-    id: "029d2cc4-efcc-7128-b471-e246240e55b9",
-    title: "Pesta Mahasiswa 2026",
-    slug: "pesta-mahasiswa-2026",
-    category: "Event",
+    id: "proker-border",
+    title: "BORDER (Born to Build Integrity & Leadership)",
+    slug: "border-pnj-2026",
+    category: "Sospol",
     status: "Published",
-    thumbnail: "https://via.placeholder.com/150",
-    event_date: "20 Jun 2026 18:00",
-    short_description: "Perayaan akhir semester ganjil.",
-    creator_name: "Arif Fadillah WK",
+    event_date: "2026-09-25T08:00:00",
+    short_description: "Program pembekalan kepemimpinan, integritas, bordercamp, dan kunjungan instansi pemerintah.",
+    creator_name: "Dept. Polkastrag",
+    location: "Kampus PNJ & Istana Negara",
+    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/bpp#sospol"
   },
   {
-    id: "039d2cc4-efcc-7128-b471-e246240e55b0",
-    title: "Orasi UKT Terbuka",
-    slug: "orasi-ukt-terbuka",
-    category: "Aksi",
-    status: "Published",
-    thumbnail: "https://via.placeholder.com/150",
-    event_date: "01 Jul 2026 10:00",
-    short_description: "Mimbar bebas terkait kebijakan UKT.",
-    creator_name: "Kementerian Advokasi",
-  },
-  {
-    id: "049d2cc4-efcc-7128-b471-e246240e55b1",
-    title: "Bina Desa BEM PNJ",
-    slug: "bina-desa-bem-pnj",
+    id: "proker-mengabdi",
+    title: "PNJ Mengabdi 2026",
+    slug: "pnj-mengabdi-2026",
     category: "Sosial",
     status: "Published",
-    thumbnail: "https://via.placeholder.com/150",
-    event_date: "17 Aug 2026 06:00",
-    short_description: "Pengabdian masyarakat di desa mitra.",
-    creator_name: "Kementerian Sosial",
+    event_date: "2026-08-15T08:00:00",
+    short_description: "Implementasi Tri Dharma Perguruan Tinggi berupa pengabdian langsung di desa binaan BEM PNJ.",
+    creator_name: "Dept. Sosial Masyarakat",
+    location: "Desa Binaan BEM PNJ",
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/bpp#sosma"
+  },
+  {
+    id: "proker-olimpiade",
+    title: "Olimpiade Politeknik 2026",
+    slug: "olimpiade-politeknik-2026",
+    category: "Seni & Olahraga",
+    status: "Published",
+    event_date: "2026-10-12T08:00:00",
+    short_description: "Ajang kompetisi olahraga dan festival kesenian tahunan antar seluruh jurusan se-PNJ.",
+    creator_name: "Dept. Seni & Olahraga",
+    location: "Sarana Olahraga PNJ",
+    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/brkm#seni-olahraga"
   },
 ];
 
@@ -92,33 +101,53 @@ const EventCard = ({ event }) => {
 
   return (
     <div
-      className="w-full h-auto p-6 sm:p-7 rounded-[24px] border border-white/10 flex flex-col"
+      className="w-full h-auto p-6 sm:p-7 rounded-[28px] border border-white/10 flex flex-col relative overflow-hidden group shadow-2xl"
       style={{
-        background: "linear-gradient(145deg, #2A4A9C, #1C3373)",
+        background: "linear-gradient(145deg, #0b1e4f, #02071a)",
       }}
     >
-      <div className="flex justify-between items-start mb-5">
-        <span className="bg-[#F5A623] text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full tracking-wider flex items-center gap-1 shadow-md">
-          <span>⚡</span> SEGERA
+      {/* Background Image overlay for card */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+        style={{ backgroundImage: `url(${event.image})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#02071a] via-[#02071a]/70 to-transparent pointer-events-none" />
+
+      <div className="relative z-10 flex justify-between items-start mb-5">
+        <span className="bg-[#5399EF] text-white text-[10px] sm:text-xs font-black px-3 py-1.5 rounded-full tracking-wider flex items-center gap-1 shadow-md font-syne uppercase">
+          <span>⚡</span> PROKER UTAMA
         </span>
-        <span className="text-2xl sm:text-3xl drop-shadow-md">🎉</span>
+        <span className="text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 px-2.5 py-1 rounded-full uppercase tracking-widest font-syne">
+          {event.category}
+        </span>
       </div>
 
-      <h3
-        className="text-white text-xl sm:text-2xl font-bold mb-3 leading-snug drop-shadow-sm"
-        style={{ fontFamily: "'Syne', sans-serif" }}
-      >
-        {event.title}
-      </h3>
-      <div
-        className="flex items-center text-blue-200 text-xs sm:text-sm mb-6 gap-2"
-        style={{ fontFamily: "'DM Sans', sans-serif" }}
-      >
-        <span>📅</span>
-        <span>{event.event_date} - Aula Utama PNJ</span>
+      <div className="relative z-10 flex-1">
+        <h3
+          className="text-white text-xl sm:text-2xl font-black mb-2 leading-snug group-hover:text-[#5399EF] transition-colors"
+          style={{ fontFamily: "'Syne', sans-serif" }}
+        >
+          {event.title}
+        </h3>
+        <p className="text-slate-300 text-xs leading-relaxed mb-4 font-dm line-clamp-2">
+          {event.short_description}
+        </p>
+        <div
+          className="flex flex-col gap-1.5 text-blue-200/80 text-xs mb-6"
+          style={{ fontFamily: "'DM Sans', sans-serif" }}
+        >
+          <div className="flex items-center gap-2">
+            <span>📅</span>
+            <span>{new Date(event.event_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span>📍</span>
+            <span>{event.location}</span>
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-6">
+      <div className="relative z-10 grid grid-cols-4 gap-2 sm:gap-3 mb-6">
         {[
           { label: "HARI", value: days },
           { label: "JAM", value: hours },
@@ -127,7 +156,7 @@ const EventCard = ({ event }) => {
         ].map((time, idx) => (
           <div
             key={idx}
-            className="bg-white/10 rounded-xl p-2 sm:p-3 flex flex-col items-center justify-center border border-white/5 backdrop-blur-sm"
+            className="bg-white/5 rounded-xl p-2 sm:p-3 flex flex-col items-center justify-center border border-white/10 backdrop-blur-md"
           >
             <span
               className="text-white text-2xl sm:text-3xl font-black mb-1"
@@ -135,24 +164,27 @@ const EventCard = ({ event }) => {
             >
               {time.value}
             </span>
-            <span className="text-blue-200 text-[9px] sm:text-[10px] font-bold tracking-widest">
+            <span className="text-blue-200/60 text-[9px] sm:text-[10px] font-bold tracking-widest">
               {time.label}
             </span>
           </div>
         ))}
       </div>
 
-      <div className="w-full h-1.5 bg-white/10 rounded-full mb-6 relative overflow-hidden">
+      <div className="relative z-10 w-full h-1 bg-white/10 rounded-full mb-6 overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
-          animate={{ width: "60%" }}
-          className="absolute left-0 top-0 h-full bg-[#F5A623] rounded-full"
+          animate={{ width: "100%" }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          className="absolute left-0 top-0 h-full bg-[#5399EF] rounded-full"
         />
       </div>
 
-      <button className="w-full bg-[#F5A623] hover:bg-[#E09612] transition-all active:scale-95 text-white text-sm sm:text-base font-bold px-5 py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg hover:shadow-xl">
-        Lihat Detail <span className="text-lg">→</span>
-      </button>
+      <Link to={event.link} className="relative z-10 w-full">
+        <button className="w-full bg-[#5399EF] hover:bg-blue-600 transition-all active:scale-95 text-[#01002A] text-sm sm:text-base font-black px-5 py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 font-syne uppercase cursor-pointer">
+          Detail Program <span className="text-lg">→</span>
+        </button>
+      </Link>
     </div>
   );
 };
@@ -180,48 +212,45 @@ const ChevronDown = () => (
 export default function Hero() {
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden md:pt-26 pt-16"
-      style={{ background: "#ffffff" }}
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden md:pt-26 pt-16 bg-[#01002A]"
     >
+      {/* Premium background grid & floating aurora blobs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <svg
-          className="absolute -top-40 -right-40 opacity-[0.055]"
-          width="720"
-          height="720"
-          viewBox="0 0 720 720"
-        >
-          <circle
-            cx="360"
-            cy="360"
-            r="300"
-            fill="none"
-            stroke="#5399EF"
-            strokeWidth="80"
-          />
-        </svg>
-        <svg
-          className="absolute bottom-0 left-0 opacity-[0.04]"
-          width="380"
-          height="380"
-          viewBox="0 0 380 380"
-        >
-          {Array.from({ length: 7 }).map((_, row) =>
-            Array.from({ length: 7 }).map((_, col) => (
-              <circle
-                key={`${row}-${col}`}
-                cx={col * 52 + 26}
-                cy={row * 52 + 26}
-                r="3"
-                fill="#01002A"
-              />
-            )),
-          )}
-        </svg>
+        {/* SVG Mesh Grid */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H0V0zm0 0v40h2V0H0z' fill='%23ffffff' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`
+        }} />
+
+        {/* Animated Aurora Blobs */}
+        <motion.div
+          animate={{
+            x: [0, 80, -40, 0],
+            y: [0, -60, 40, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-blue-500/15 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            x: [0, -100, 60, 0],
+            y: [0, 80, -60, 0],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl"
+        />
         <div
-          className="absolute top-1/2 right-0 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(83,153,239,0.07) 0%, transparent 65%)",
+              "radial-gradient(circle, rgba(249,213,6,0.06) 0%, transparent 70%)",
           }}
         />
       </div>
@@ -241,12 +270,12 @@ export default function Hero() {
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontSize: "clamp(46px, 6vw, 70px)",
-                color: "#01002A",
+                color: "#ffffff",
               }}
             >
               BADAN
               <br className="hidden lg:block" />
-              <span style={{ color: "#5399EF" }}> EKSEKUTIF </span>
+              <span style={{ color: "#f9d506" }}> EKSEKUTIF </span>
               <br className="hidden lg:block" />
               MAHASISWA
             </motion.h1>
@@ -261,7 +290,7 @@ export default function Hero() {
                 fontSize: 11,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "rgba(1,0,42,0.38)",
+                color: "rgba(255,255,255,0.6)",
               }}
             >
               Politeknik Negeri Jakarta
@@ -273,7 +302,7 @@ export default function Hero() {
               transition={{ delay: 0.48, duration: 0.55 }}
               className="text-base sm:text-lg leading-relaxed mb-9 mx-auto lg:mx-0 max-w-md"
               style={{
-                color: "rgba(1,0,42,0.52)",
+                color: "rgba(255,255,255,0.75)",
                 fontFamily: "'DM Sans', sans-serif",
               }}
             >
@@ -288,12 +317,11 @@ export default function Hero() {
               className="flex flex-wrap justify-center lg:justify-start gap-4 mb-12"
             >
               <a
-                href="#events"
-                className="px-7 py-3.5 rounded-full text-sm font-bold text-white transition-all duration-300 hover:scale-105 active:scale-95"
+                href="#posts"
+                className="px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 text-[#01002A] bg-white hover:bg-slate-100"
                 style={{
                   fontFamily: "'Syne', sans-serif",
-                  background: "#01002A",
-                  boxShadow: "0 8px 28px rgba(1,0,42,0.2)",
+                  boxShadow: "0 8px 28px rgba(255,255,255,0.1)",
                 }}
               >
                 Berita & Kajian
@@ -303,9 +331,9 @@ export default function Hero() {
                 className="px-7 py-3.5 rounded-full text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95"
                 style={{
                   fontFamily: "'Syne', sans-serif",
-                  color: "#5399EF",
-                  background: "rgba(83,153,239,0.08)",
-                  border: "1.5px solid rgba(83,153,239,0.35)",
+                  color: "#f9d506",
+                  background: "rgba(249,213,6,0.08)",
+                  border: "1.5px solid rgba(249,213,6,0.35)",
                 }}
               >
                 Sampaikan Aspirasi

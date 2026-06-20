@@ -1,78 +1,88 @@
 import React from "react";
 
-import logo from "../../../../assets/images/kemas/logo-kemas.png";
-import kobid from "../../../../assets/images/kemas/kabid.png";
-import deptPNK from "../../../../assets/images/kemas/dept-pnk.png";
-import deptAdvok from "../../../../assets/images/kemas/dept-advok.png";
+import logo from "../../../../assets/images/logo/RKM.png";
+import kobid from "../../../../assets/images/logo/RKM.png";
+import deptSeniora from "../../../../assets/images/logo/Seniora.png";
+import deptKeroh from "../../../../assets/images/logo/Keroh.png";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Rkm = () => {
-  const dataKemas = {
-    id: "kemahasiswaan",
-    namaBidang: "Bidang Kemahasiswaan",
+  const dataRkm = {
+    id: "rkm",
+    namaBidang: "Bidang Ruang Kreasi Mahasiswa (BRKM)",
     tahun: "BEM PNJ 2026",
-    tagline: "Short Description / Tagline",
+    tagline: "Ekspresikan Bakat, Satukan Jiwa, Kuatkan Iman",
     deskripsiUtama:
-      "Mewadahi aspirasi mahasiswa serta meningkatkan kesejahteraan dan pengembangan potensi mahasiswa PNJ.",
+      "Mewadahi kreativitas, minat, dan bakat mahasiswa PNJ di bidang seni dan olahraga, serta membina ketakwaan spiritual dan kerohanian dalam harmoni kampus.",
     logo: logo,
     fotoKabid: kobid,
     departemen: [
       {
-        id: "advokasi",
-        nama: "Departemen Advokasi",
-        foto: deptAdvok,
-        tugasFungsi: "Pelayanan & Pendampingan",
+        id: "seni-olahraga",
+        nama: "Departemen Seni & Olahraga",
+        foto: deptSeniora,
+        tugasFungsi: "Penyaluran Minat Bakat, Olahraga & Seni",
         deskripsi:
-          "Tuliskan deskripsi mengenai advokasi hak-hak mahasiswa dan pelayanan aspirasi di sini. Fokus pada bagaimana departemen ini menjadi jembatan antara mahasiswa dan birokrasi kampus.",
+          "Departemen yang bertanggung jawab dalam mengidentifikasi, memfasilitasi, dan mengembangkan potensi non-akademik mahasiswa PNJ di bidang olahraga dan kesenian demi mendorong prestasi dan kebugaran.",
         proker: {
-          nama: "Ruang Advokasi (Ruadvok)",
+          nama: "Olimpiade Politeknik",
           deskripsi:
-            "Platform pelaporan masalah akademik, fasilitas, dan UKT mahasiswa.",
-          waktu: "Setiap Saat (Sepanjang Kepengurusan)",
+            "Ajang kompetisi seni dan olahraga tahunan antar jurusan se-PNJ (Futsal, Basket, Catur, Bulutangkis, E-sport, Tari Tradisional, Fotografi, Puisi, Vokal, Poster) untuk menjaring bakat dan mempererat tali silaturahmi.",
+          waktu: "Oktober 2026",
         },
         agenda: [
           {
-            nama: "Kawal UKT",
+            nama: "Sapa Ormawa",
             deskripsi:
-              "Pendampingan pengajuan penurunan atau pencicilan UKT mahasiswa.",
+              "Temu HMJ MIKAT, pemantauan dan branding kegiatan UKM olahraga/seni, serta penganugerahan penghargaan UKM Teraktif.",
           },
           {
-            nama: "Sarasehan Pimpinan",
+            nama: "POSERA (Postingan Seni & Olahraga)",
             deskripsi:
-              "Diskusi terbuka antara mahasiswa dan jajaran direksi PNJ.",
+              "Edukasi hari penting dunia seni/olahraga serta kuis interaktif bulanan berhadiah sebagai media interaksi mahasiswa.",
+          },
+          {
+            nama: "BEM MOTION",
+            deskripsi:
+              "Fun match olahraga santai (Badminton, Fun Run, dsb) khusus internal fungsionaris BEM PNJ untuk merawat kebugaran dan solidaritas.",
           },
         ],
       },
       {
-        id: "penalaran",
-        nama: "Departemen Penalaran & Keilmuan",
-        foto: deptPNK,
-        tugasFungsi: "Fasilitas & Bantuan",
+        id: "kerohanian",
+        nama: "Departemen Kerohanian",
+        foto: deptKeroh,
+        tugasFungsi: "Penguatan Spiritual, Keagamaan & Toleransi Kampus",
         deskripsi:
-          "Departemen yang berfokus pada penyediaan informasi beasiswa, bantuan logistik, dan pengembangan kesejahteraan fisik maupun mental mahasiswa.",
+          "Departemen yang berfokus pada pembinaan ketakwaan spiritual, peningkatan moral keagamaan, serta pengawalan iklim toleransi lintas umat beragama di lingkungan IKM PNJ.",
         proker: null,
         agenda: [
           {
-            nama: "Info Beasiswa Terpadu",
+            nama: "Forum Kolaborasi Kerohanian PNJ",
             deskripsi:
-              "Penyebaran informasi beasiswa dari pihak kampus maupun swasta.",
+              "Dialog, sharing perspektif, dan koordinasi berkala lintas organisasi kerohanian HMJ dan UKM keagamaan se-PNJ demi memperkuat toleransi.",
           },
           {
-            nama: "Bantuan Sembako Rantau",
+            nama: "Satu Asa",
             deskripsi:
-              "Penyaluran bahan pokok untuk mahasiswa rantau yang membutuhkan.",
+              "Pencetakan dan penempelan poster ucapan selamat hari besar keagamaan di mading fisik kampus hasil kolaborasi dengan kerohanian HMJ.",
           },
           {
-            nama: "Cek Kesehatan Gratis",
+            nama: "Harmoni Iman",
             deskripsi:
-              "Bekerja sama dengan Poliklinik PNJ untuk cek tensi dan gula darah.",
+              "Publikasi konten hari besar keagamaan di Instagram BEM PNJ yang mengupas esensi, sejarah, dan nilai-nilai keagamaan.",
+          },
+          {
+            nama: "BERSINAR (BEM Bersih, Wangi, & Rapi)",
+            deskripsi:
+              "Pemeliharaan, pembersihan, dan pencucian rutin sarana ibadah (sajadah, mukena, dsb) di Sekretariat BEM PNJ.",
           },
         ],
       },
     ],
   };
 
-  return <TemplateBidang data={dataKemas} />;
+  return <TemplateBidang data={dataRkm} />;
 };
 
 export default Rkm;

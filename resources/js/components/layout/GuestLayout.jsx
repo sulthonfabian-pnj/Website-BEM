@@ -18,7 +18,7 @@ const GuestLayouts = ({ children }) => {
   }, []);
   
   return (
-    <div style={{ background: "#ffffff", fontFamily: "'DM Sans', sans-serif" }}>
+    <div className="overflow-x-hidden" style={{ background: "#ffffff", fontFamily: "'DM Sans', sans-serif" }}>
       <Navbar onSearchOpen={() => setSearchOpen(true)} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
 

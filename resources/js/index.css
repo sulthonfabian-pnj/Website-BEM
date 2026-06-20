@@ -65,3 +65,20 @@
 .custom-scrollbar:hover {
   scrollbar-color: #e2e8f0 transparent;
 }
+
+/* Swiper Pagination Overrides */
+.swiper-pagination {
+  bottom: 8px !important;
+}
+
+.swiper-pagination-bullet {
+  background: rgba(249, 213, 6, 0.4) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #f9d506 !important;
+  width: 20px !important;
+  border-radius: 4px !important;
+}
