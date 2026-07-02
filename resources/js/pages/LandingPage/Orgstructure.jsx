@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const STRUKTUR = {
   ketua: { jabatan: "KETUA UMUM" },
@@ -117,13 +118,46 @@ const LINE_COLOR = "#3b82f6";
 const LINE_WIDTH = 3;
 
 function Box({ type = "ketua", jabatan, delay = 0, isMobile = false }) {
+  const navigate = useNavigate();
   const s = BOX[type];
+
+  const getPath = () => {
+    const title = (jabatan || "").toUpperCase();
+    if (title.includes("BADAN PENGEMBANGAN INTERNAL") || title.includes("PENGAWASAN INTERNAL") || title.includes("PENGEMBANGAN SUMBER DAYA")) {
+      return "/struktur-organisasi/bpi";
+    }
+    if (title.includes("BENDAHARA")) {
+      return "/struktur-organisasi/bbu";
+    }
+    if (title.includes("SEKRETARIS")) {
+      return "/struktur-organisasi/bsu";
+    }
+    if (title.includes("PERGERAKAN") || title.includes("POLITIK") || title.includes("SOSIAL MASYARAKAT")) {
+      return "/struktur-organisasi/bpp";
+    }
+    if (title.includes("KEMAHASISWAAN") || title.includes("ADVOKASI") || title.includes("PENALARAN")) {
+      return "/struktur-organisasi/bk";
+    }
+    if (title.includes("KREASI MAHASISWA") || title.includes("SENI") || title.includes("KEROHANIAN")) {
+      return "/struktur-organisasi/brkm";
+    }
+    if (title.includes("KOMUNIKASI") || title.includes("HUBUNGAN MAHASISWA") || title.includes("DESAIN KREATOR")) {
+      return "/struktur-organisasi/kominfo";
+    }
+    return null;
+  };
+
+  const path = getPath();
+  const clickable = !!path;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+      onClick={() => clickable && navigate(path)}
+      className={clickable ? "cursor-pointer hover:scale-[1.03] hover:brightness-110 active:scale-[0.98] transition-all duration-200" : ""}
       style={{
         background: s.bg,
         color: s.text,

@@ -83,7 +83,7 @@ export default function Navbar({ onSearchOpen }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const hasDarkHeader = ["/", "/posts", "/student-links", "/prestasi"].includes(location.pathname);
+  const hasDarkHeader = ["/", "/posts", "/student-links", "/prestasi", "/struktur-organisasi", "/struktur-organisasi/"].includes(location.pathname);
   const textColor = (scrolled || !hasDarkHeader) ? "#01002A" : "#ffffff";
   const brandSubColor = (scrolled || !hasDarkHeader) ? "#5399EF" : "rgba(255,255,255,0.7)";
 

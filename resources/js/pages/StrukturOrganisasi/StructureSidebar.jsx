@@ -9,18 +9,8 @@ const menuData = [
     items: [
       {
         id: "tentang",
-        name: "Tentang Simpul Perubahan",
+        name: "Overview Kabinet",
         path: "/struktur-organisasi",
-      },
-    ],
-  },
-  {
-    title: "KABINET 2026",
-    items: [
-      {
-        id: "ketum-waketum",
-        name: "Ketua & Wakil Ketua Umum",
-        path: "/struktur-organisasi/pimpinan",
       },
     ],
   },
@@ -171,7 +161,7 @@ export default function StructureSidebar() {
 
       <aside
         className={`
-          fixed inset-y-0 left-0 w-84 bg-white transform transition-transform duration-300 ease-in-out
+          fixed inset-y-0 left-0 w-[280px] sm:w-80 bg-white transform transition-transform duration-300 ease-in-out
           z-[90] 
           md:translate-x-0 md:sticky md:top-[80px] md:h-[calc(100vh-80px)] md:z-20
           ${isOpen ? "translate-x-0" : "-translate-x-full"}

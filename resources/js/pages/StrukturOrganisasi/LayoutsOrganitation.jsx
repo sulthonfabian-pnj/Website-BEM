@@ -1,21 +1,31 @@
 import React from "react";
-import StructureSidebar from "./StructureSidebar";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { LuArrowLeft } from "react-icons/lu";
 import GuestLayouts from "../../components/layout/GuestLayout";
-import { Outlet } from "react-router-dom";
 
 const LayoutsOrganitation = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isIndex = location.pathname === "/struktur-organisasi" || location.pathname === "/struktur-organisasi/";
+
   return (
     <GuestLayouts>
-      <div className="bg-[#f8fafc] min-h-screen pt-[80px]">
-        <div className="w-full max-w-[88rem] mx-auto flex pb-6">
-          <StructureSidebar />
-
-          <main className="flex-1 p-3 md:p-6">
-            <div className="bg-white rounded-[2rem] border border-slate-100/80 shadow-md p-6 sm:p-8 md:p-10 min-h-[80vh]">
-              <Outlet />
+      <div className="w-full bg-[#f8fafc] min-h-screen">
+        {!isIndex && (
+          <div className="pt-28 pb-12 max-w-7xl mx-auto px-5 md:px-8">
+            <div className="mb-6 flex">
+              <button
+                onClick={() => navigate("/struktur-organisasi")}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:text-blue-900 shadow-sm hover:shadow transition-all text-xs font-bold font-syne cursor-pointer"
+              >
+                <LuArrowLeft size={16} />
+                KEMBALI KE STRUKTUR
+              </button>
             </div>
-          </main>
-        </div>
+            <Outlet />
+          </div>
+        )}
+        {isIndex && <Outlet />}
       </div>
     </GuestLayouts>
   );

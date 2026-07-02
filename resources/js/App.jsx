@@ -21,7 +21,6 @@ const PrestasiPage = lazy(() => import("./pages/Prestasi/PrestasiPage"));
 const LayoutsOrganitation = lazy(() => import("./pages/StrukturOrganisasi/LayoutsOrganitation"));
 const ProfileKabinet = lazy(() => import("./pages/StrukturOrganisasi/pages/ProfileKabinet"));
 const Kemas = lazy(() => import("./pages/StrukturOrganisasi/pages/Kemahasiswaan/Kemas"));
-const KetumWaketum = lazy(() => import("./pages/StrukturOrganisasi/pages/Ketum&Wakil/KetumWaketum"));
 const Bpi = lazy(() => import("./pages/StrukturOrganisasi/pages/BPI/Bpi"));
 const Bendum = lazy(() => import("./pages/StrukturOrganisasi/pages/Bendum/Bendum"));
 const Bpp = lazy(() => import("./pages/StrukturOrganisasi/pages/BPP/Bpp"));
@@ -56,7 +55,6 @@ const App = () => {
 
           <Route path="/struktur-organisasi" element={<LayoutsOrganitation />}>
             <Route index element={<ProfileKabinet />} />
-            <Route path="pimpinan" element={<KetumWaketum />} />
             <Route path="bpi" element={<Bpi />} />
             <Route path="bbu" element={<Bendum />} />
             <Route path="bsu" element={<Sekertaris />} />

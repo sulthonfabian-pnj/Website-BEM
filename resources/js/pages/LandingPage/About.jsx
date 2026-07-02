@@ -1,13 +1,7 @@
-import React, { useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { LuBuilding2, LuPlay, LuFlower2, LuArrowRight, LuArrowLeft } from "react-icons/lu"; 
+import { LuBuilding2, LuPlay, LuFlower2, LuArrowRight } from "react-icons/lu"; 
 import logo from "../../assets/images/logo.png";
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Navigation, Autoplay } from "swiper/modules";
-
-import "swiper/css";
-import "swiper/css/pagination";
 
 const documentationImages = [
   {
@@ -33,7 +27,6 @@ const documentationImages = [
 ];
 
 export default function About() {
-  const aboutSwiperRef = useRef(null);
 
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
@@ -153,100 +146,89 @@ export default function About() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative w-full aspect-video rounded-[2rem] overflow-hidden shadow-2xl bg-black border-4 border-slate-50"
             >
-              <iframe
-                className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/jl2W9Sh4qjc?si=E3tBOfSXfCNbItOa"
-                title="YouTube video player"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              ></iframe>
+              <iframe 
+                width="560" 
+                height="315" 
+                src="https://www.youtube.com/embed/cHQBlqJ6NEc?si=-CNBJNzzQrM0W1u0" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+              </iframe>
             </motion.div>
 
           </div>
         </div>
       </section>
 
-      {/* Section 2: Dokumentasi Kegiatan (Dark BG, Full Width, 1 Slide, Shadow Overlay) */}
-      <section className="py-20 bg-[#02012d] relative overflow-hidden">
+      {/* Section 2: Dokumentasi Kegiatan (White BG, Hover Left 1/3 Reveal Overlay) */}
+      <section className="py-20 bg-white relative overflow-hidden">
         {/* Header Dokumentasi Section */}
         <div className="text-center mb-12 px-5 relative z-10">
           <span 
-            className="text-xs font-black tracking-[0.2em] uppercase text-[#f9d506] block mb-2"
+            className="text-xs font-black tracking-[0.2em] uppercase text-[#000097] block mb-2"
             style={{ fontFamily: "'Syne', sans-serif" }}
           >
             Kilas Aktivitas
           </span>
           <h2
-            className="text-3xl md:text-4xl font-black text-white mb-4 font-syne"
+            className="text-3xl md:text-4xl font-black text-[#01002A] mb-4 font-syne"
           >
             Dokumentasi Kegiatan BEM PNJ
           </h2>
-          <div className="h-1.5 w-20 bg-[#f9d506] mx-auto rounded-full"></div>
+          <div className="h-1.5 w-20 bg-[#000097] mx-auto rounded-full"></div>
         </div>
 
-        {/* Slider Dokumentasi - Full Width Edge-to-Edge */}
-        <div className="relative w-full">
-          {/* Left Button */}
-          <button
-            onClick={() => aboutSwiperRef.current?.slidePrev()}
-            aria-label="Slide sebelumnya"
-            className="hidden md:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white items-center justify-center transition-all active:scale-95 cursor-pointer backdrop-blur-md shadow-lg"
-          >
-            <LuArrowLeft size={20} />
-          </button>
+        {/* Bento Grid Dokumentasi - 12 columns responsive layout */}
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            {documentationImages.map((doc, idx) => {
+              // Custom span sizes for Bento Grid look
+              const gridSpans = [
+                "md:col-span-7 h-[340px]", // Rapat Kerja
+                "md:col-span-5 h-[340px]", // Aksi Sosial
+                "md:col-span-5 h-[320px]", // Kajian Isu
+                "md:col-span-7 h-[320px]"  // Minat Bakat
+              ];
+              const spanClass = gridSpans[idx] || "md:col-span-6 h-[320px]";
 
-          {/* Right Button */}
-          <button
-            onClick={() => aboutSwiperRef.current?.slideNext()}
-            aria-label="Slide berikutnya"
-            className="hidden md:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white items-center justify-center transition-all active:scale-95 cursor-pointer backdrop-blur-md shadow-lg"
-          >
-            <LuArrowRight size={20} />
-          </button>
-
-          <Swiper
-            modules={[Pagination, Navigation, Autoplay]}
-            spaceBetween={0}
-            slidesPerView={1}
-            onBeforeInit={(swiper) => {
-              aboutSwiperRef.current = swiper;
-            }}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
-            pagination={{ clickable: true }}
-            className="w-full aspect-[4/3] md:aspect-[16/9] max-h-[600px] pb-14 !overflow-visible"
-          >
-            {documentationImages.map((doc, idx) => (
-              <SwiperSlide key={idx} className="w-full h-full relative">
-                <div className="w-full h-full bg-black relative">
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
+                  className={`relative overflow-hidden rounded-[2.5rem] group cursor-pointer shadow-lg border border-slate-100/60 ${spanClass}`}
+                >
+                  {/* Image Background */}
                   <img
                     src={doc.url}
                     alt={doc.title}
-                    className="w-full h-full object-cover opacity-90 pointer-events-none"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#02012d]/35 via-transparent to-transparent pointer-events-none" />
-                  
-                  {/* Caption directly on overlay (No Card) */}
-                  <div className="absolute bottom-20 md:bottom-28 lg:bottom-32 left-6 md:left-16 lg:left-24 right-6 lg:right-auto z-10 text-left">
+
+                  {/* Gradient Overlay Vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#02012d]/95 via-[#02012d]/45 to-transparent pointer-events-none" />
+
+                  {/* Content Container (Bottom-Left aligned) */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex flex-col justify-end text-left pointer-events-none">
                     <span className="text-[#f9d506] text-[10px] md:text-xs font-black tracking-[0.2em] uppercase block mb-1.5 font-syne">
                       Aktivitas BEM PNJ
                     </span>
-                    <h3 
-                      className="text-white text-lg md:text-2xl lg:text-3xl font-black mb-2 font-syne leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
-                    >
+                    <h3 className="text-white text-lg md:text-xl lg:text-2xl font-black font-syne leading-tight uppercase tracking-wider">
                       {doc.title}
                     </h3>
-                    <p 
-                      className="text-slate-200 text-xs md:text-sm font-dm leading-relaxed max-w-xl md:max-w-2xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
-                    >
+                    
+                    {/* Description - Slides up and fades in on Hover */}
+                    <p className="text-slate-300 text-xs md:text-sm font-dm leading-relaxed mt-0 max-h-0 opacity-0 overflow-hidden group-hover:max-h-20 group-hover:opacity-100 group-hover:mt-2 transition-all duration-500 ease-in-out">
                       {doc.desc}
                     </p>
                   </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </>
