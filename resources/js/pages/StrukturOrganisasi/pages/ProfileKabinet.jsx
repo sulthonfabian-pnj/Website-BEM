@@ -4,6 +4,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 import logoBEM from "../../../assets/images/logo.png";
+import logoKabinet from "../../../assets/images/logo/Kabine.png";
+import imgFilosofiLogo from "../../../assets/images/logo/filosofi-logo.jpg";
+
+// Import Ketua & Wakil BEM photos
+import fotoKetuaBEM from "../../../assets/images/ketua-wakil/ketua-bem.jpg";
+import fotoWakilBEM from "../../../assets/images/ketua-wakil/wakil-bem.jpg";
 
 // Import department logos
 import logoBPI from "../../../assets/images/logo/BPI.png";
@@ -16,17 +22,18 @@ import logoKominfo from "../../../assets/images/logo/kominfo.png";
 
 const DEPARTMENTS = [
   { id: "bpi", shortName: "BPI", fullName: "Badan Pengembangan Internal", logo: logoBPI, path: "/struktur-organisasi/bpi" },
-  { id: "bbu", shortName: "BBU", fullName: "Biro Bendahara Umum", logo: logoBBU, path: "/struktur-organisasi/bbu" },
-  { id: "bsu", shortName: "BSU", fullName: "Biro Sekretaris Umum", logo: logoBSU, path: "/struktur-organisasi/bsu" },
-  { id: "bpp", shortName: "BPP", fullName: "Pergerakan & Pengabdian", logo: logoBPP, path: "/struktur-organisasi/bpp" },
-  { id: "bk", shortName: "BK", fullName: "Bidang Kemahasiswaan", logo: logoBK, path: "/struktur-organisasi/bk" },
-  { id: "brkm", shortName: "BRKM", fullName: "Ruang Kreasi Mahasiswa", logo: logoBRKM, path: "/struktur-organisasi/brkm" },
-  { id: "kominfo", shortName: "Kominfo", fullName: "Komunikasi & Informasi", logo: logoKominfo, path: "/struktur-organisasi/kominfo" },
+  { id: "bbu", shortName: "BENDUM", fullName: "Biro Bendahara Umum", logo: logoBBU, path: "/struktur-organisasi/bbu" },
+  { id: "bsu", shortName: "SEKUM", fullName: "Biro Sekretaris Umum", logo: logoBSU, path: "/struktur-organisasi/bsu" },
+  { id: "bpp", shortName: "PP", fullName: "Bidang Pergerakan & Pengabdian", logo: logoBPP, path: "/struktur-organisasi/bpp" },
+  { id: "bk", shortName: "KEMAS", fullName: "Bidang Kemahasiswaan", logo: logoBK, path: "/struktur-organisasi/bk" },
+  { id: "brkm", shortName: "RKM", fullName: "Bidang Ruang Kreasi Mahasiswa", logo: logoBRKM, path: "/struktur-organisasi/brkm" },
+  { id: "kominfo", shortName: "KOMINFO", fullName: "Bidang Komunikasi dan Informasi", logo: logoKominfo, path: "/struktur-organisasi/kominfo" },
 ];
 
 const ProfileKabinet = () => {
   const navigate = useNavigate();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [logoModalOpen, setLogoModalOpen] = useState(false);
 
   const SLIDES = [
     {
@@ -36,7 +43,7 @@ const ProfileKabinet = () => {
         nama: "Muhammad Farrel Adyatma Izaaz",
         jabatan: "Ketua BEM PNJ 2026",
         jurusan: "Administrasi Niaga '23",
-        foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=60",
+        foto: fotoKetuaBEM,
         deskripsi: "Sebagai nakhoda utama dan representasi arah gerak organisasi BEM PNJ 2026. Berkomitmen memimpin dengan integritas."
       },
       title: "Visi Kabinet 2026",
@@ -50,7 +57,7 @@ const ProfileKabinet = () => {
             Visi BEM PNJ <span className="text-[#5399EF]">2026</span>
           </h4>
           <p className="text-sm sm:text-base font-medium leading-relaxed italic text-slate-100 font-dm">
-            "Terwujudnya BEM PNJ yang <span className="text-[#5399EF] not-italic font-bold">aspiratif</span>, <span className="text-[#5399EF] not-italic font-bold">kolaboratif</span>, dan <span className="text-[#5399EF] not-italic font-bold">progresif</span> sebagai pionir kebaikan bagi IKM PNJ dan Indonesia."
+            "Terwujudnya BEM PNJ yang <span className="text-[#5399EF] not-italic font-bold">aspiratif</span>, <span className="text-[#5399EF] not-italic font-bold">kolaboratif</span>, and <span className="text-[#5399EF] not-italic font-bold">progresif</span> sebagai pionir kebaikan bagi IKM PNJ dan Indonesia."
           </p>
         </div>
       )
@@ -62,7 +69,7 @@ const ProfileKabinet = () => {
         nama: "Annatasya Cahya Putri",
         jabatan: "Wakil Ketua BEM PNJ 2026",
         jurusan: "Teknik Mesin '23",
-        foto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=60",
+        foto: fotoWakilBEM,
         deskripsi: "Sebagai mitra strategis ketua dan pengawas keselarasan organisasi BEM PNJ 2026. Fokus pada sinergi divisi."
       },
       title: "Misi Kabinet 2026",
@@ -136,14 +143,14 @@ const ProfileKabinet = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: activeSlide === 0 ? 30 : -30 }}
               transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[280px]"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch lg:min-h-[300px]"
             >
               {/* Layout Ketua & Visi (Ketua di kiri, Visi di kanan) */}
               {currentSlide.layout === "ketua-visi" ? (
                 <>
                   {/* Foto & Profil Pimpinan */}
-                  <div className="lg:col-span-5 flex flex-row items-center gap-5 p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl shadow-xl text-white">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#5399EF]/30 shadow-md shrink-0">
+                  <div className="lg:col-span-5 flex flex-row items-center gap-5 p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl shadow-xl text-white h-full">
+                    <div className="w-20 sm:w-24 aspect-[3/4] rounded-2xl overflow-hidden border border-[#5399EF]/20 shadow-md shrink-0">
                       <img
                         src={currentSlide.leader.foto}
                         alt={currentSlide.leader.nama}
@@ -180,8 +187,8 @@ const ProfileKabinet = () => {
                   </div>
 
                   {/* Foto & Profil Pimpinan */}
-                  <div className="lg:col-span-5 flex flex-row items-center gap-5 p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl shadow-xl text-white order-1 lg:order-2">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#5399EF]/30 shadow-md shrink-0">
+                  <div className="lg:col-span-5 flex flex-row items-center gap-5 p-5 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl shadow-xl text-white order-1 lg:order-2 h-full">
+                    <div className="w-20 sm:w-24 aspect-[3/4] rounded-2xl overflow-hidden border border-[#5399EF]/20 shadow-md shrink-0">
                       <img
                         src={currentSlide.leader.foto}
                         alt={currentSlide.leader.nama}
@@ -278,32 +285,30 @@ const ProfileKabinet = () => {
               </div>
 
               {/* Filosofi Logo */}
-              <div className="lg:col-span-5 p-6 bg-slate-50/50 border border-slate-100 rounded-[2rem] shadow-sm flex flex-col sm:flex-row lg:flex-col gap-6 items-center">
+              <div className="lg:col-span-5 p-6 bg-slate-50/50 border border-slate-100 rounded-[2rem] shadow-sm flex flex-col gap-6 items-center text-center">
                 <img
-                  src={logoBEM}
-                  alt="Logo BEM PNJ"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0"
+                  src={logoKabinet}
+                  alt="Logo Kabinet Simpul Perubahan"
+                  className="w-28 h-28 object-contain shrink-0"
                 />
-                <div className="space-y-3 text-left">
+                <div className="space-y-3 text-left w-full">
                   <div className="inline-block px-3 py-0.5 bg-yellow-50 border border-yellow-100 rounded-full">
                     <span className="text-[9px] font-bold text-yellow-600 uppercase tracking-wider font-syne">
                       Filosofi Lambang
                     </span>
                   </div>
                   <h4 className="text-sm font-black text-[#01002A] font-syne">
-                    Filosofi Logo BEM PNJ
+                    Filosofi Logo Kabinet
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-slate-600 font-dm leading-relaxed">
-                    <li>
-                      <strong className="text-[#01002A]">Sayap Garuda:</strong> Kekuatan, kemandirian berpikir, dan ketangguhan mahasiswa dalam memperjuangkan keadilan sosial.
-                    </li>
-                    <li>
-                      <strong className="text-[#01002A]">Obor Menyala:</strong> Ilmu pengetahuan dan pencerahan pergerakan mahasiswa yang menjadi pemandu arah juang.
-                    </li>
-                    <li>
-                      <strong className="text-[#01002A]">Pena & Buku:</strong> Landasan pemikiran kritis akademis serta integritas intelektual dalam berinovasi.
-                    </li>
-                  </ul>
+                  <p className="text-xs text-slate-500 font-dm leading-relaxed">
+                    Lambang Kabinet Simpul Perubahan melambangkan ikatan kolaborasi yang kokoh (Simpul) dan komitmen arah gerak progresif yang dinamis (Perubahan) untuk mewujudkan kemajuan mahasiswa PNJ.
+                  </p>
+                  <button
+                    onClick={() => setLogoModalOpen(true)}
+                    className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#5399EF] bg-blue-50 hover:bg-[#5399EF] hover:text-white transition-all cursor-pointer font-syne border border-blue-100 mt-2"
+                  >
+                    Buka Detail Filosofi Logo
+                  </button>
                 </div>
               </div>
             </div>
@@ -372,6 +377,46 @@ const ProfileKabinet = () => {
         </section>
 
       </div>
+
+      {/* Logo Philosophy Modal */}
+      <AnimatePresence>
+        {logoModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl p-6 flex flex-col"
+            >
+              <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
+                <h3 className="text-base sm:text-lg font-black text-[#01002A] font-syne uppercase">
+                  Detail Filosofi Logo Kabinet
+                </h3>
+                <button
+                  onClick={() => setLogoModalOpen(false)}
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer font-bold transition-all text-sm"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto max-h-[70vh] rounded-2xl border border-slate-100/50 bg-slate-50/50 p-2">
+                <img
+                  src={imgFilosofiLogo}
+                  alt="Filosofi Logo Kabinet Simpul Perubahan"
+                  className="w-full h-auto object-contain rounded-xl"
+                  loading="lazy"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

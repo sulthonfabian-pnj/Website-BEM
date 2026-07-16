@@ -102,7 +102,7 @@ const menuData = [
       },
       {
         id: "kominfo",
-        name: "Bidang Komunikasi & Informasi",
+        name: "Bidang Komunikasi dan Informasi",
         path: "/struktur-organisasi/kominfo",
         subItems: [
           {

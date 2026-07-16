@@ -4,12 +4,20 @@ import { motion } from "framer-motion";
 import GuestLayouts from "../../components/layout/GuestLayout";
 import { usePost } from "../../hooks/usePosts";
 import BlockNoteRenderer from "../../components/BlockNoteRender";
+import { mockPosts } from "../../data/mockPosts";
 
 export default function PostDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const { data: post, isLoading, isError } = usePost(slug);
+  const { data, isLoading, isError } = usePost(slug);
+
+  // Cari di mockPosts jika tidak ditemukan di backend database
+  const localMock = mockPosts.find((p) => p.slug === slug);
+  const post = data || localMock;
+
+  const resolvedIsLoading = isLoading && !localMock;
+  const resolvedIsError = isError && !localMock;
 
   const getCategoryTheme = (category) => {
     switch (category) {
@@ -18,13 +26,25 @@ export default function PostDetailPage() {
       case "Prestasi":
         return { color: "#d97706", bg: "rgba(217,119,6,0.1)", icon: "🏆" };
       case "Event":
+      case "Events":
         return { color: "#10b981", bg: "rgba(16,185,129,0.1)", icon: "📅" };
       default:
         return { color: "#5399EF", bg: "rgba(83,153,239,0.1)", icon: "📰" };
     }
   };
 
-  if (isLoading) {
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "TBA";
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  if (resolvedIsLoading) {
     return (
       <GuestLayouts>
         <div className="min-h-screen flex items-center justify-center pt-16">
@@ -36,7 +56,7 @@ export default function PostDetailPage() {
     );
   }
 
-  if (isError || !post) {
+  if (resolvedIsError || !post) {
     return (
       <GuestLayouts>
         <div className="min-h-screen flex flex-col items-center justify-center pt-16 gap-4">
@@ -58,7 +78,7 @@ export default function PostDetailPage() {
 
   return (
     <GuestLayouts>
-      <div className="min-h-screen bg-[#f8fafc] pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#f8fafc] pt-28 pb-24 px-4 sm:px-6 lg:px-8 text-left">
         <div className="max-w-4xl mx-auto">
           <button
             onClick={() => navigate("/posts")}
@@ -88,7 +108,7 @@ export default function PostDetailPage() {
                 </span>
 
                 <span className="text-sm text-slate-400 font-medium">
-                  • Dipublikasikan pada {post.created_at}
+                  • Dipublikasikan pada {formatDate(post.created_at)}
                 </span>
 
                 {post.event_date && (
@@ -134,5 +154,4 @@ export default function PostDetailPage() {
       </div>
     </GuestLayouts>
   );
-
 }

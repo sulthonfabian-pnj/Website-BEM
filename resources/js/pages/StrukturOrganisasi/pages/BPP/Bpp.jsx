@@ -1,9 +1,9 @@
 import React from "react";
 
 import logo from "../../../../assets/images/logo/PP.png";
-import kobid from "../../../../assets/images/logo/PP.png";
-import deptPolkas from "../../../../assets/images/logo/Polkas.png";
-import deptSosma from "../../../../assets/images/logo/Sosma.png";
+import kobid from "../../../../assets/images/pp/kabid-pp.jpg";
+import deptPolkas from "../../../../assets/images/pp/dept-polkas.jpg";
+import deptSosma from "../../../../assets/images/pp/dept-sosma.jpg";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Bpp = () => {

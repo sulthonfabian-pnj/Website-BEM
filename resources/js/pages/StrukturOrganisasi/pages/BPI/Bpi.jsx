@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   LuChevronLeft,
   LuChevronRight,
@@ -8,7 +9,7 @@ import {
 } from "react-icons/lu";
 
 import logoBpi from "../../../../assets/images/logo/BPI.png";
-import fotoBpi from "../../../../assets/images/logo/Kabine.png";
+import fotoBpi from "../../../../assets/images/bpi/bpi.jpg";
 
 const Bpi = () => {
   const bpiData = {
@@ -216,9 +217,8 @@ const Bpi = () => {
             </div>
           </div>
 
-          {/* FOTO */}
           <div className="w-full max-w-[280px] md:max-w-sm order-2">
-            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-8 border-slate-50 shadow-xl relative group">
+            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-4 border-yellow-400 shadow-xl relative group">
               <img
                 src={bpiData.fotoKabid}
                 alt="Pimpinan BPI"

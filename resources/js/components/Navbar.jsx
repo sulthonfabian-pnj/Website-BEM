@@ -19,8 +19,8 @@ const SHORTCUTS = [
   },
   {
     id: "short-2",
-    title: "Peluang & Prestasi",
-    description: "Informasi terbaru seputar lomba, beasiswa, dan kesempatan magang",
+    title: "Prestasi Mahasiswa",
+    description: "Informasi terbaru seputar prestasi mahasiswa Politeknik Negeri Jakarta",
     type: "Halaman",
     url: "/prestasi",
     icon: <MdOutlineEmojiEvents className="text-xl" />,

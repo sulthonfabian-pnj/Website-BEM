@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import { LuChevronLeft, LuChevronRight, LuCalendarDays } from "react-icons/lu";
 
 import logoSekre from "../../../../assets/images/logo/Sekum.png";
-import fotoSekre from "../../../../assets/images/logo/Sekum.png";
+import fotoSekre from "../../../../assets/images/biro/biro-sekum.jpg";
 
 const Sekretaris = () => {
   const sekreData = {
@@ -174,7 +175,7 @@ const Sekretaris = () => {
           </div>
 
           <div className="w-full max-w-[280px] md:max-w-sm order-2">
-            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-8 border-slate-50 shadow-xl relative group">
+            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-4 border-yellow-400 shadow-xl relative group">
               <img
                 src={sekreData.fotoKabid}
                 alt="Sekretaris Umum"

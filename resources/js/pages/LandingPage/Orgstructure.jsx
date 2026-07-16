@@ -132,16 +132,40 @@ function Box({ type = "ketua", jabatan, delay = 0, isMobile = false }) {
     if (title.includes("SEKRETARIS")) {
       return "/struktur-organisasi/bsu";
     }
-    if (title.includes("PERGERAKAN") || title.includes("POLITIK") || title.includes("SOSIAL MASYARAKAT")) {
+    if (title.includes("POLITIK KAJIAN AKSI STRATEGIS")) {
+      return "/struktur-organisasi/bpp#sospol";
+    }
+    if (title.includes("SOSIAL MASYARAKAT")) {
+      return "/struktur-organisasi/bpp#sosma";
+    }
+    if (title.includes("PERGERAKAN")) {
       return "/struktur-organisasi/bpp";
     }
-    if (title.includes("KEMAHASISWAAN") || title.includes("ADVOKASI") || title.includes("PENALARAN")) {
+    if (title.includes("ADVOKASI")) {
+      return "/struktur-organisasi/bk#advokasi";
+    }
+    if (title.includes("PENALARAN")) {
+      return "/struktur-organisasi/bk#penalaran";
+    }
+    if (title.includes("KEMAHASISWAAN")) {
       return "/struktur-organisasi/bk";
     }
-    if (title.includes("KREASI MAHASISWA") || title.includes("SENI") || title.includes("KEROHANIAN")) {
+    if (title.includes("SENI DAN OLAHRAGA") || title.includes("SENI & OLAHRAGA")) {
+      return "/struktur-organisasi/brkm#seni-olahraga";
+    }
+    if (title.includes("KEROHANIAN")) {
+      return "/struktur-organisasi/brkm#kerohanian";
+    }
+    if (title.includes("KREASI MAHASISWA")) {
       return "/struktur-organisasi/brkm";
     }
-    if (title.includes("KOMUNIKASI") || title.includes("HUBUNGAN MAHASISWA") || title.includes("DESAIN KREATOR")) {
+    if (title.includes("HUBUNGAN MAHASISWA")) {
+      return "/struktur-organisasi/kominfo#humas-informasi";
+    }
+    if (title.includes("DESAIN KREATOR")) {
+      return "/struktur-organisasi/kominfo#media-kreatif";
+    }
+    if (title.includes("KOMUNIKASI")) {
       return "/struktur-organisasi/kominfo";
     }
     return null;
@@ -150,6 +174,10 @@ function Box({ type = "ketua", jabatan, delay = 0, isMobile = false }) {
   const path = getPath();
   const clickable = !!path;
 
+  const fontSize = isMobile ? Math.max(10, s.fontSize - 1) : s.fontSize;
+  const py = isMobile ? Math.max(8, s.py - 4) : s.py;
+  const px = isMobile ? Math.max(10, s.px - 6) : s.px;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -157,14 +185,14 @@ function Box({ type = "ketua", jabatan, delay = 0, isMobile = false }) {
       viewport={{ once: true }}
       transition={{ delay, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
       onClick={() => clickable && navigate(path)}
-      className={clickable ? "cursor-pointer hover:scale-[1.03] hover:brightness-110 active:scale-[0.98] transition-all duration-200" : ""}
+      className={`${isMobile ? "w-full" : ""} ${clickable ? "cursor-pointer hover:scale-[1.03] hover:brightness-110 active:scale-[0.98] transition-all duration-200" : ""}`}
       style={{
         background: s.bg,
         color: s.text,
         boxShadow: s.shadow,
         borderRadius: 8,
         width: isMobile ? "100%" : s.minW,
-        padding: `${s.py}px ${s.px}px`,
+        padding: `${py}px ${px}px`,
         textAlign: "center",
         position: "relative",
         zIndex: 10,
@@ -175,9 +203,11 @@ function Box({ type = "ketua", jabatan, delay = 0, isMobile = false }) {
         style={{
           fontFamily: "'Syne', sans-serif",
           fontWeight: 800,
-          fontSize: s.fontSize,
-          lineHeight: 1.4,
-          letterSpacing: "0.04em",
+          fontSize: fontSize,
+          lineHeight: 1.3,
+          letterSpacing: "0.02em",
+          wordBreak: "break-word",
+          overflowWrap: "break-word",
         }}
       >
         {jabatan}
@@ -311,17 +341,14 @@ const BidangWithDepartemen = ({ data, index }) => (
 
 export default function OrgStructure() {
   return (
-    <section id="struktur" className="py-24 relative overflow-hidden">
+    <section id="struktur" className="pt-2 pb-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 md:px-0">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-14"
+          className="mb-8"
         >
-          <h2 className="text-4xl sm:text-5xl font-black text-slate-900 font-syne mb-4 uppercase">
-            Struktur <span className="text-blue-500">Organigram</span>
-          </h2>
 
           <div className="inline-block bg-white border border-slate-200 rounded-xl shadow-sm p-4 mt-2">
             <div className="text-xs font-bold text-slate-800 mb-3 font-dm">
@@ -371,7 +398,7 @@ export default function OrgStructure() {
               style={{ borderLeft: `${LINE_WIDTH}px solid ${LINE_COLOR}` }}
             >
               {/* Level 2: Wakil */}
-              <div className="relative">
+              <div className="relative w-full">
                 <div
                   className="absolute -left-5 top-1/2 w-5 rounded-tl-lg"
                   style={{ borderTop: `${LINE_WIDTH}px solid ${LINE_COLOR}` }}
@@ -384,7 +411,7 @@ export default function OrgStructure() {
                 />
               </div>
 
-              <div className="relative">
+              <div className="relative w-full">
                 <div className="absolute -left-5 top-6 w-5 h-[14px]">
                   <div
                     className="absolute top-[-10px] left-0 right-0" 
@@ -416,7 +443,7 @@ export default function OrgStructure() {
                   style={{ borderLeft: `${LINE_WIDTH}px solid ${LINE_COLOR}` }}
                 >
                   {STRUKTUR.bpi.bawahan.map((d, i) => (
-                    <div className="relative" key={i}>
+                    <div className="relative w-full" key={i}>
                       <div
                         className="absolute -left-5 top-1/2 w-5"
                         style={{
@@ -436,7 +463,7 @@ export default function OrgStructure() {
 
               {/* Level 4: Biro */}
               {STRUKTUR.biro.map((b, i) => (
-                <div className="relative" key={`biro-${i}`}>
+                <div className="relative w-full" key={`biro-${i}`}>
                   <div
                     className="absolute -left-5 top-1/2 w-5"
                     style={{ borderTop: `${LINE_WIDTH}px solid ${LINE_COLOR}` }}
@@ -447,7 +474,7 @@ export default function OrgStructure() {
 
               {/* Level 5: Bidang & Departemen */}
               {STRUKTUR.bidang.map((b, i) => (
-                <div className="relative" key={`bidang-${i}`}>
+                <div className="relative w-full" key={`bidang-${i}`}>
                   <div
                     className="absolute -left-5 top-6 w-5"
                     style={{ borderTop: `${LINE_WIDTH}px solid ${LINE_COLOR}` }}
@@ -461,7 +488,7 @@ export default function OrgStructure() {
                     }}
                   >
                     {b.departemen.map((d, j) => (
-                      <div className="relative" key={j}>
+                      <div className="relative w-full" key={j}>
                         <div
                           className="absolute -left-5 top-1/2 w-5"
                           style={{

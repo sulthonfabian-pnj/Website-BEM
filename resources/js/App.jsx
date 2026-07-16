@@ -39,6 +39,8 @@ const LoadingSpinner = () => (
   </div>
 );
 
+import PageTransition from "./components/PageTransition";
+
 const App = () => {
   return (
     <>
@@ -46,22 +48,22 @@ const App = () => {
       <Toaster position="top-right" />
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/posts" element={<PostPage />} />
-          <Route path="/student-links" element={<StudentLinkPage />} />
-          <Route path="/prestasi" element={<PrestasiPage />} />
-          <Route path="/posts/:slug" element={<PostDetailPage />} />
-          <Route path="/auth/sign-in" element={<SignIn />} />
+          <Route path="/" element={<PageTransition><LandingPage /></PageTransition>} />
+          <Route path="/posts" element={<PageTransition><PostPage /></PageTransition>} />
+          <Route path="/student-links" element={<PageTransition><StudentLinkPage /></PageTransition>} />
+          <Route path="/prestasi" element={<PageTransition><PrestasiPage /></PageTransition>} />
+          <Route path="/posts/:slug" element={<PageTransition><PostDetailPage /></PageTransition>} />
+          <Route path="/auth/sign-in" element={<PageTransition><SignIn /></PageTransition>} />
 
           <Route path="/struktur-organisasi" element={<LayoutsOrganitation />}>
-            <Route index element={<ProfileKabinet />} />
-            <Route path="bpi" element={<Bpi />} />
-            <Route path="bbu" element={<Bendum />} />
-            <Route path="bsu" element={<Sekertaris />} />
-            <Route path="bpp" element={<Bpp />} />
-            <Route path="bk" element={<Kemas />} />
-            <Route path="brkm" element={<Rkm />} />
-            <Route path="kominfo" element={<Kominfo />} />
+            <Route index element={<PageTransition><ProfileKabinet /></PageTransition>} />
+            <Route path="bpi" element={<PageTransition><Bpi /></PageTransition>} />
+            <Route path="bbu" element={<PageTransition><Bendum /></PageTransition>} />
+            <Route path="bsu" element={<PageTransition><Sekertaris /></PageTransition>} />
+            <Route path="bpp" element={<PageTransition><Bpp /></PageTransition>} />
+            <Route path="bk" element={<PageTransition><Kemas /></PageTransition>} />
+            <Route path="brkm" element={<PageTransition><Rkm /></PageTransition>} />
+            <Route path="kominfo" element={<PageTransition><Kominfo /></PageTransition>} />
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>

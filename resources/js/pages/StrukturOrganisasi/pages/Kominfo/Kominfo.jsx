@@ -1,9 +1,9 @@
 import React from "react";
 
 import logo from "../../../../assets/images/logo/kominfo.png";
-import kobid from "../../../../assets/images/logo/kominfo.png";
-import deptDeskre from "../../../../assets/images/logo/deskre.png";
-import deptHumas from "../../../../assets/images/logo/humas.png";
+import kobid from "../../../../assets/images/kominfo/kabid-kominfo.jpg";
+import deptDeskre from "../../../../assets/images/kominfo/dept-deskre.jpg";
+import deptHumas from "../../../../assets/images/kominfo/dept-humas.jpg";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Kominfo = () => {

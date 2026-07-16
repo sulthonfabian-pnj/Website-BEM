@@ -1,15 +1,95 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, ExternalLink, Loader2, Link2, X, FileText, Download, Award, Calendar } from "lucide-react";
+import { Search, ExternalLink, Loader2, Link2, X, FileText, Download, Award, Calendar, Trophy, Briefcase } from "lucide-react";
 import GuestLayouts from "../../components/layout/GuestLayout";
 import { usePortalLinks } from "../../hooks/usePortalLinks";
 import { useDocuments } from "../../hooks/useDocuments";
+import { motion } from "framer-motion";
+
+const gridVariants = {
+  hidden: { opacity: 1 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08
+    }
+  }
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { duration: 0.4, ease: "easeOut" } 
+  }
+};
 import { useScholarships } from "../../hooks/useScholarships";
 import LinkCard from "../../components/LinkCard";
 
+const MOCK_LOMBAS = [
+  {
+    id: "lomba-1",
+    title: "Olimpiade Sains Nasional (OSN) Pertamina 2026",
+    provider: "Pertamina & Universitas Indonesia",
+    status: "Buka",
+    deadline_formatted: "30 September 2026",
+    description: "Kompetisi sains nasional tingkat perguruan tinggi bidang Matematika, Fisika, Kimia, dan Biologi dengan total hadiah ratusan juta rupiah.",
+    apply_url: "https://pertamina.osn2026.com"
+  },
+  {
+    id: "lomba-2",
+    title: "National Business Plan Competition (NBPC) 2026",
+    provider: "BEM Politeknik Negeri Jakarta",
+    status: "Buka",
+    deadline_formatted: "15 Oktober 2026",
+    description: "Kembangkan ide bisnis inovatif Anda dalam kompetisi perencanaan bisnis berskala nasional. Terbuka untuk seluruh mahasiswa aktif diploma dan sarjana.",
+    apply_url: "https://nbpc.pnj.ac.id"
+  },
+  {
+    id: "lomba-3",
+    title: "Hackfest Indonesia 2026 (Hackathon)",
+    provider: "Google Developer Student Clubs Indonesia",
+    status: "Tutup",
+    deadline_formatted: "10 Juli 2026",
+    description: "Ajang kolaborasi 48 jam untuk menciptakan solusi teknologi inovatif guna memecahkan tantangan Sustainable Development Goals (SDGs) di Indonesia.",
+    apply_url: "https://hackfest.gdsc.id"
+  }
+];
+
+const MOCK_MAGANGS = [
+  {
+    id: "magang-1",
+    title: "Magang Bersertifikat Kampus Merdeka (MSIB Batch 7)",
+    provider: "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi",
+    status: "Buka",
+    deadline_formatted: "25 Agustus 2026",
+    description: "Program magang terstruktur selama 1 semester di berbagai perusahaan mitra terkemuka di Indonesia, dengan konversi hingga 20 SKS akademik.",
+    apply_url: "https://kampusmerdeka.kemdikbud.go.id"
+  },
+  {
+    id: "magang-2",
+    title: "Software Engineering Intern - Tokopedia",
+    provider: "GoTo Group",
+    status: "Buka",
+    deadline_formatted: "15 September 2026",
+    description: "Kesempatan belajar langsung di tim engineering Tokopedia. Kembangkan sistem berskala besar menggunakan teknologi Go, Java, dan React.",
+    apply_url: "https://careers.tokopedia.com"
+  },
+  {
+    id: "magang-3",
+    title: "UI/UX Design Intern - Telkom Indonesia",
+    provider: "PT Telkom Indonesia (Persero) Tbk",
+    status: "Tutup",
+    deadline_formatted: "1 Juli 2026",
+    description: "Magang desain produk di Digital Business & Technology Telkom. Terlibat dalam riset pengguna, wireframing, prototyping, dan usability testing.",
+    apply_url: "https://internship.telkom.co.id"
+  }
+];
+
 const DocumentCard = ({ doc }) => (
   <div
-    className="flex flex-col bg-white rounded-2xl overflow-hidden group transition-all duration-300 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:-translate-y-0.5 p-5 shadow-sm"
+    className="flex flex-col bg-white rounded-2xl overflow-hidden group transition-all duration-300 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:-translate-y-0.5 p-5 shadow-sm text-left h-full"
   >
     <div className="flex items-start justify-between gap-3 mb-3">
       <div className="flex items-start gap-3">
@@ -41,23 +121,32 @@ const DocumentCard = ({ doc }) => (
   </div>
 );
 
-const ScholarshipCard = ({ scholarship }) => {
-  const isOpen = scholarship.status === "Buka";
+const InfoCard = ({ item, type }) => {
+  const isOpen = item.status === "Buka";
+  const buttonText = type === "scholarship" ? "Daftar Beasiswa" : type === "competition" ? "Daftar Lomba" : "Daftar Magang";
+  const iconColorClass = type === "scholarship" 
+    ? "bg-blue-50 text-blue-600 border-blue-100" 
+    : type === "competition" 
+    ? "bg-amber-50 text-amber-600 border-amber-100" 
+    : "bg-purple-50 text-purple-600 border-purple-100";
+    
+  const Icon = type === "scholarship" ? Award : type === "competition" ? Trophy : Briefcase;
+
   return (
     <div
-      className="flex flex-col bg-white rounded-2xl overflow-hidden group transition-all duration-300 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:-translate-y-0.5 p-5 shadow-sm"
+      className="flex flex-col bg-white rounded-2xl overflow-hidden group transition-all duration-300 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:-translate-y-0.5 p-5 shadow-sm text-left h-full"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 bg-blue-50 text-[#5399EF] border border-blue-100">
-            <Award size={16} />
+          <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 border ${iconColorClass}`}>
+            <Icon size={16} />
           </div>
           <div>
             <h3 className="text-sm font-black text-[#01002A] leading-snug line-clamp-2 group-hover:text-[#5399EF] transition-colors font-syne">
-              {scholarship.title}
+              {item.title}
             </h3>
             <span className="text-[10px] font-bold text-slate-400 font-dm">
-              Oleh: {scholarship.provider}
+              Penyelenggara: {item.provider}
             </span>
           </div>
         </div>
@@ -66,24 +155,24 @@ const ScholarshipCard = ({ scholarship }) => {
             ? "bg-green-50 text-green-600 border border-green-200" 
             : "bg-red-50 text-red-600 border border-red-200"
         }`}>
-          {scholarship.status}
+          {item.status}
         </span>
       </div>
       <p className="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-5 flex-1 font-dm">
-        {scholarship.description || "Tidak ada deskripsi tersedia."}
+        {item.description || "Tidak ada deskripsi tersedia."}
       </p>
       <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-semibold mb-4 font-dm">
         <Calendar size={13} />
-        <span>Batas: {scholarship.deadline_formatted}</span>
+        <span>Batas: {item.deadline_formatted}</span>
       </div>
       {isOpen ? (
         <a
-          href={scholarship.apply_url}
+          href={item.apply_url}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-auto inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all duration-200 text-white bg-[#5399EF] hover:bg-[#4085db] border border-[#5399EF] font-syne"
         >
-          Daftar Beasiswa
+          {buttonText}
           <ExternalLink size={13} />
         </a>
       ) : (
@@ -134,28 +223,68 @@ const StudentLinkPage = () => {
     setPage(1);
   };
 
-  // Queries for the three tabs
+  // Queries for the three database tabs
   const linksQuery = usePortalLinks(debouncedSearch, page);
   const docsQuery = useDocuments(debouncedSearch, "", page);
   const scholarshipsQuery = useScholarships(debouncedSearch, "", page);
 
-  // Determine active query and data
-  let activeQuery;
+  // Determine active query and data, supporting mock data for Lomba & Magang
   let items = [];
-  
+  let isLoading = false;
+  let isError = false;
+  let lastPage = 1;
+  let totalItems = 0;
+
   if (activeTab === "links") {
-    activeQuery = linksQuery;
+    isLoading = linksQuery.isLoading;
+    isError = linksQuery.isError;
     items = linksQuery.data?.data || [];
+    lastPage = linksQuery.data?.meta?.last_page || 1;
+    totalItems = linksQuery.data?.meta?.total || items.length;
   } else if (activeTab === "documents") {
-    activeQuery = docsQuery;
+    isLoading = docsQuery.isLoading;
+    isError = docsQuery.isError;
     items = docsQuery.data?.data || [];
-  } else {
-    activeQuery = scholarshipsQuery;
+    lastPage = docsQuery.data?.meta?.last_page || 1;
+    totalItems = docsQuery.data?.meta?.total || items.length;
+  } else if (activeTab === "scholarships") {
+    isLoading = scholarshipsQuery.isLoading;
+    isError = scholarshipsQuery.isError;
     items = scholarshipsQuery.data?.data || [];
+    lastPage = scholarshipsQuery.data?.meta?.last_page || 1;
+    totalItems = scholarshipsQuery.data?.meta?.total || items.length;
+  } else if (activeTab === "competitions") {
+    const filtered = MOCK_LOMBAS.filter(item => 
+      !debouncedSearch || 
+      item.title.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+      item.provider.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+      item.description.toLowerCase().includes(debouncedSearch.toLowerCase())
+    );
+    totalItems = filtered.length;
+    lastPage = Math.ceil(totalItems / 9) || 1;
+    items = filtered.slice((page - 1) * 9, page * 9);
+  } else if (activeTab === "internships") {
+    const filtered = MOCK_MAGANGS.filter(item => 
+      !debouncedSearch || 
+      item.title.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+      item.provider.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+      item.description.toLowerCase().includes(debouncedSearch.toLowerCase())
+    );
+    totalItems = filtered.length;
+    lastPage = Math.ceil(totalItems / 9) || 1;
+    items = filtered.slice((page - 1) * 9, page * 9);
   }
 
-  const { isLoading, isError, data } = activeQuery;
-  const meta = data?.meta || {};
+  const getPlaceholderText = () => {
+    switch (activeTab) {
+      case "links": return "Cari di tautan akademik...";
+      case "documents": return "Cari di unduhan berkas...";
+      case "scholarships": return "Cari di info beasiswa...";
+      case "competitions": return "Cari di info lomba...";
+      case "internships": return "Cari di info magang...";
+      default: return "Cari...";
+    }
+  };
 
   return (
     <GuestLayouts>
@@ -196,7 +325,7 @@ const StudentLinkPage = () => {
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder={`Cari di ${activeTab === "links" ? "tautan" : activeTab === "documents" ? "unduhan berkas" : "info beasiswa"}...`}
+                    placeholder={getPlaceholderText()}
                     className="w-full pl-11 pr-10 py-3.5 rounded-2xl text-white placeholder:text-slate-400 outline-none transition-all border border-white/15 bg-white/10 focus:bg-white focus:text-[#01002A] focus:border-[#5399EF] focus:ring-4 focus:ring-blue-500/10"
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
@@ -225,6 +354,8 @@ const StudentLinkPage = () => {
               { id: "links", label: "Tautan Akademik", icon: Link2 },
               { id: "documents", label: "Pusat Unduhan", icon: FileText },
               { id: "scholarships", label: "Info Beasiswa", icon: Award },
+              { id: "competitions", label: "Info Lomba", icon: Trophy },
+              { id: "internships", label: "Info Magang", icon: Briefcase },
             ].map((tab) => {
               const Icon = tab.icon;
               const isSelected = activeTab === tab.id;
@@ -246,7 +377,6 @@ const StudentLinkPage = () => {
               );
             })}
           </div>
-
 
           {/* Loading Indicator */}
           {isLoading && (
@@ -281,21 +411,51 @@ const StudentLinkPage = () => {
               {items.length > 0 ? (
                 <>
                   <p className="text-xs text-slate-400 mb-6 font-dm">
-                    Menampilkan <span className="font-bold text-[#01002A]">{items.length}</span> data
+                    Menampilkan <span className="font-bold text-[#01002A]">{totalItems}</span> data
                   </p>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <motion.div 
+                    variants={gridVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-50px" }}
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+                  >
                     {activeTab === "links" &&
-                      items.map((link) => <LinkCard key={link.id} link={link} />)}
+                      items.map((link) => (
+                        <motion.div key={link.id} variants={cardVariants}>
+                          <LinkCard link={link} />
+                        </motion.div>
+                      ))}
 
                     {activeTab === "documents" &&
-                      items.map((doc) => <DocumentCard key={doc.id} doc={doc} />)}
+                      items.map((doc) => (
+                        <motion.div key={doc.id} variants={cardVariants}>
+                          <DocumentCard doc={doc} />
+                        </motion.div>
+                      ))}
 
                     {activeTab === "scholarships" &&
                       items.map((scholarship) => (
-                        <ScholarshipCard key={scholarship.id} scholarship={scholarship} />
+                        <motion.div key={scholarship.id} variants={cardVariants}>
+                          <InfoCard item={scholarship} type="scholarship" />
+                        </motion.div>
                       ))}
-                  </div>
+
+                    {activeTab === "competitions" &&
+                      items.map((lomba) => (
+                        <motion.div key={lomba.id} variants={cardVariants}>
+                          <InfoCard item={lomba} type="competition" />
+                        </motion.div>
+                      ))}
+
+                    {activeTab === "internships" &&
+                      items.map((magang) => (
+                        <motion.div key={magang.id} variants={cardVariants}>
+                          <InfoCard item={magang} type="internship" />
+                        </motion.div>
+                      ))}
+                  </motion.div>
                 </>
               ) : (
                 <div
@@ -312,8 +472,12 @@ const StudentLinkPage = () => {
                       <Link2 size={24} />
                     ) : activeTab === "documents" ? (
                       <FileText size={24} />
-                    ) : (
+                    ) : activeTab === "scholarships" ? (
                       <Award size={24} />
+                    ) : activeTab === "competitions" ? (
+                      <Trophy size={24} />
+                    ) : (
+                      <Briefcase size={24} />
                     )}
                   </div>
                   <p
@@ -329,12 +493,12 @@ const StudentLinkPage = () => {
           )}
 
           {/* Pagination */}
-          {!isLoading && !isError && meta?.last_page > 1 && (
+          {!isLoading && !isError && lastPage > 1 && (
             <div className="mt-14 flex justify-start items-center gap-3">
               <button
                 onClick={() => setPage((old) => Math.max(old - 1, 1))}
                 disabled={page === 1}
-                className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 style={{
                   fontFamily: "'Syne', sans-serif",
                   background: page === 1 ? "#f3f4f6" : "#01002A",
@@ -345,8 +509,8 @@ const StudentLinkPage = () => {
               </button>
 
               <div className="flex items-center gap-1">
-                {Array.from({ length: meta.last_page }, (_, i) => i + 1)
-                  .filter((p) => p === 1 || p === meta.last_page || Math.abs(p - page) <= 1)
+                {Array.from({ length: lastPage }, (_, i) => i + 1)
+                  .filter((p) => p === 1 || p === lastPage || Math.abs(p - page) <= 1)
                   .reduce((acc, p, idx, arr) => {
                     if (idx > 0 && p - arr[idx - 1] > 1) acc.push("...");
                     acc.push(p);
@@ -361,7 +525,7 @@ const StudentLinkPage = () => {
                       <button
                         key={p}
                         onClick={() => setPage(p)}
-                        className="w-9 h-9 rounded-xl text-sm font-bold transition-all"
+                        className="w-9 h-9 rounded-xl text-sm font-bold transition-all cursor-pointer"
                         style={{
                           fontFamily: "'Syne', sans-serif",
                           background: p === page ? "#5399EF" : "rgba(83,153,239,0.08)",
@@ -376,13 +540,13 @@ const StudentLinkPage = () => {
               </div>
 
               <button
-                onClick={() => setPage((old) => (old === meta.last_page ? old : old + 1))}
-                disabled={page === meta.last_page}
-                className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                onClick={() => setPage((old) => (old === lastPage ? old : old + 1))}
+                disabled={page === lastPage}
+                className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 style={{
                   fontFamily: "'Syne', sans-serif",
-                  background: page === meta.last_page ? "#f3f4f6" : "#01002A",
-                  color: page === meta.last_page ? "#9ca3af" : "#fff",
+                  background: page === lastPage ? "#f3f4f6" : "#01002A",
+                  color: page === lastPage ? "#9ca3af" : "#fff",
                 }}
               >
                 Berikutnya →

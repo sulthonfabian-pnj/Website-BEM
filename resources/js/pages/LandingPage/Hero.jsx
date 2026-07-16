@@ -10,30 +10,19 @@ import "swiper/css/effect-cards";
 
 const dummyEvents = [
   {
-    id: "proker-pena",
-    title: "PENA (Pekan Edukasi & Penalaran)",
-    slug: "pena-pnj-2026",
-    category: "Keilmuan",
+    id: "proker-olimpiade",
+    title: "Olimpiade Politeknik 2026",
+    slug: "olimpiade-politeknik-2026",
+    category: "Seni & Olahraga",
     status: "Published",
-    event_date: "2026-09-10T08:00:00",
-    short_description: "Kompetisi ilmiah tingkat nasional (KTI, Essay, Infografis, Business Plan) & Seminar Nasional.",
-    creator_name: "Dept. Penalaran & Keilmuan",
-    location: "Auditorium Perpustakaan PNJ",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=60",
-    link: "/struktur-organisasi/bk#penalaran"
-  },
-  {
-    id: "proker-border",
-    title: "BORDER (Born to Build Integrity & Leadership)",
-    slug: "border-pnj-2026",
-    category: "Sospol",
-    status: "Published",
-    event_date: "2026-09-25T08:00:00",
-    short_description: "Program pembekalan kepemimpinan, integritas, bordercamp, dan kunjungan instansi pemerintah.",
-    creator_name: "Dept. Polkastrag",
-    location: "Kampus PNJ & Istana Negara",
-    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=600&q=60",
-    link: "/struktur-organisasi/bpp#sospol"
+    startDate: "2026-06-21T08:00:00",
+    endDate: "2026-07-11T23:59:59",
+    date_text: "21 Juni - 11 Juli 2026",
+    short_description: "Ajang kompetisi olahraga dan festival kesenian tahunan antar seluruh jurusan se-PNJ.",
+    creator_name: "Dept. Seniora",
+    location: "Kampus Politeknik Negeri Jakarta, Aula PUT Lt.4",
+    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/brkm"
   },
   {
     id: "proker-mengabdi",
@@ -41,43 +30,99 @@ const dummyEvents = [
     slug: "pnj-mengabdi-2026",
     category: "Sosial",
     status: "Published",
-    event_date: "2026-08-15T08:00:00",
+    startDate: "2026-08-02T08:00:00",
+    endDate: "2026-08-12T23:59:59",
+    date_text: "2 - 12 Agustus 2026",
     short_description: "Implementasi Tri Dharma Perguruan Tinggi berupa pengabdian langsung di desa binaan BEM PNJ.",
-    creator_name: "Dept. Sosial Masyarakat",
+    creator_name: "Dept. Sosma",
     location: "Desa Binaan BEM PNJ",
     image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=60",
-    link: "/struktur-organisasi/bpp#sosma"
+    link: "/struktur-organisasi/bpp"
   },
   {
-    id: "proker-olimpiade",
-    title: "Olimpiade Politeknik 2026",
-    slug: "olimpiade-politeknik-2026",
-    category: "Seni & Olahraga",
+    id: "proker-border",
+    title: "BORDER (Born to Build Integrity & Leadership)",
+    slug: "border-pnj-2026",
+    category: "Sospol",
     status: "Published",
-    event_date: "2026-10-12T08:00:00",
-    short_description: "Ajang kompetisi olahraga dan festival kesenian tahunan antar seluruh jurusan se-PNJ.",
-    creator_name: "Dept. Seni & Olahraga",
-    location: "Sarana Olahraga PNJ",
-    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=60",
-    link: "/struktur-organisasi/brkm#seni-olahraga"
+    startDate: "2026-07-04T08:00:00",
+    endDate: "2026-10-31T23:59:59",
+    date_text: "4 Juli - Oktober 2026",
+    short_description: "Program pembekalan kepemimpinan, integritas, bordercamp, dan kunjungan instansi pemerintah.",
+    creator_name: "Dept. Polkastrag",
+    location: "Kampus Politeknik Negeri Jakarta",
+    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/bpp"
+  },
+  {
+    id: "proker-pena",
+    title: "PENA (Pekan Edukasi & Penalaran)",
+    slug: "pena-pnj-2026",
+    category: "Keilmuan",
+    status: "Published",
+    startDate: "2026-07-14T08:00:00",
+    endDate: "2026-09-15T23:59:59",
+    date_text: "14 Juli - 15 September 2026",
+    short_description: "Kompetisi ilmiah tingkat nasional (KTI, Essay, Infografis, Business Plan) & Seminar Nasional.",
+    creator_name: "Dept. P&K",
+    location: "Auditorium Perpustakaan PNJ",
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=60",
+    link: "/struktur-organisasi/bk"
   },
 ];
 
+const getEventStatusInfo = (event) => {
+  const now = new Date().getTime();
+  const start = new Date(event.startDate).getTime();
+  const end = new Date(event.endDate).getTime();
+
+  if (now < start) {
+    return {
+      status: "Akan Datang",
+      targetDate: event.startDate,
+      badgeColor: "bg-[#5399EF] text-[#01002A] border border-blue-400/30",
+      label: "⏳ Akan Datang",
+      timerLabel: "DIMULAI DALAM"
+    };
+  } else if (now >= start && now <= end) {
+    return {
+      status: "Berjalan",
+      targetDate: event.endDate,
+      badgeColor: "bg-green-500/80 text-white border border-green-400/30 animate-pulse",
+      label: "🔥 Sedang Berjalan",
+      timerLabel: "BERAKHIR DALAM"
+    };
+  } else {
+    return {
+      status: "Selesai",
+      targetDate: null,
+      badgeColor: "bg-slate-600/80 text-slate-200 border border-slate-500/30",
+      label: "✅ Selesai",
+      timerLabel: "SELESAI"
+    };
+  }
+};
+
 const useCountdown = (targetDate) => {
-  const countDownDate = new Date(targetDate).getTime();
+  const countDownDate = targetDate ? new Date(targetDate).getTime() : 0;
   const [countDown, setCountDown] = useState(
-    countDownDate - new Date().getTime(),
+    countDownDate ? (countDownDate - new Date().getTime()) : 0
   );
 
   useEffect(() => {
+    if (!countDownDate) {
+      setCountDown(0);
+      return;
+    }
     const interval = setInterval(() => {
       setCountDown(countDownDate - new Date().getTime());
     }, 1000);
     return () => clearInterval(interval);
   }, [countDownDate]);
 
-  if (countDown < 0)
+  if (countDown <= 0 || !countDownDate) {
     return { days: "00", hours: "00", minutes: "00", seconds: "00" };
+  }
 
   const days = Math.floor(countDown / (1000 * 60 * 60 * 24));
   const hours = Math.floor(
@@ -97,11 +142,12 @@ const useCountdown = (targetDate) => {
 };
 
 const EventCard = ({ event }) => {
-  const { days, hours, minutes, seconds } = useCountdown(event.event_date);
+  const statusInfo = getEventStatusInfo(event);
+  const { days, hours, minutes, seconds } = useCountdown(statusInfo.targetDate);
 
   return (
     <div
-      className="w-full h-auto p-6 sm:p-7 rounded-[28px] border border-white/10 flex flex-col relative overflow-hidden group shadow-2xl"
+      className="w-full h-auto p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] border border-white/10 flex flex-col relative overflow-hidden group shadow-2xl"
       style={{
         background: "linear-gradient(145deg, #0b1e4f, #02071a)",
       }}
@@ -113,38 +159,47 @@ const EventCard = ({ event }) => {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#02071a] via-[#02071a]/70 to-transparent pointer-events-none" />
 
-      <div className="relative z-10 flex justify-between items-start mb-5">
-        <span className="bg-[#5399EF] text-white text-[10px] sm:text-xs font-black px-3 py-1.5 rounded-full tracking-wider flex items-center gap-1 shadow-md font-syne uppercase">
+      <div className="relative z-10 flex justify-between items-center mb-5">
+        <span className="bg-white/10 text-white text-[9px] sm:text-xs font-black px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-full tracking-wider flex items-center gap-1 shadow-md border border-white/10 font-syne uppercase">
           <span>⚡</span> PROKER UTAMA
         </span>
-        <span className="text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 px-2.5 py-1 rounded-full uppercase tracking-widest font-syne">
+        <span className="text-[9px] sm:text-xs font-bold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 px-2 py-1 sm:px-2.5 sm:py-1 rounded-full uppercase tracking-widest font-syne">
           {event.category}
         </span>
       </div>
 
       <div className="relative z-10 flex-1">
         <h3
-          className="text-white text-xl sm:text-2xl font-black mb-2 leading-snug group-hover:text-[#5399EF] transition-colors"
+          className="text-white text-xl sm:text-2xl font-black mb-2 leading-snug group-hover:text-[#5399EF] transition-colors text-left"
           style={{ fontFamily: "'Syne', sans-serif" }}
         >
           {event.title}
         </h3>
-        <p className="text-slate-300 text-xs leading-relaxed mb-4 font-dm line-clamp-2">
+        <p className="text-slate-300 text-xs leading-relaxed mb-4 font-dm line-clamp-2 text-left">
           {event.short_description}
         </p>
         <div
-          className="flex flex-col gap-1.5 text-blue-200/80 text-xs mb-6"
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
+          className="flex flex-col gap-1.5 text-blue-200/80 text-xs mb-6 font-dm"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 text-left">
             <span>📅</span>
-            <span>{new Date(event.event_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span>{event.date_text}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 text-left">
             <span>📍</span>
             <span>{event.location}</span>
           </div>
         </div>
+      </div>
+
+      {/* Badge status directly above the Timer */}
+      <div className="relative z-10 mb-3 flex items-center justify-between gap-2">
+        <span className={`${statusInfo.badgeColor} text-[9px] sm:text-xs font-black px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full tracking-wider flex items-center gap-1 shadow-md font-syne uppercase shrink-0`}>
+          {statusInfo.label}
+        </span>
+        <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 tracking-wider font-syne shrink-0">
+          {statusInfo.timerLabel}
+        </span>
       </div>
 
       <div className="relative z-10 grid grid-cols-4 gap-2 sm:gap-3 mb-6">
@@ -156,15 +211,15 @@ const EventCard = ({ event }) => {
         ].map((time, idx) => (
           <div
             key={idx}
-            className="bg-white/5 rounded-xl p-2 sm:p-3 flex flex-col items-center justify-center border border-white/10 backdrop-blur-md"
+            className="bg-white/5 rounded-xl p-1.5 sm:p-3 flex flex-col items-center justify-center border border-white/10 backdrop-blur-md"
           >
             <span
-              className="text-white text-2xl sm:text-3xl font-black mb-1"
+              className="text-white text-xl sm:text-3xl font-black mb-1"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
               {time.value}
             </span>
-            <span className="text-blue-200/60 text-[9px] sm:text-[10px] font-bold tracking-widest">
+            <span className="text-blue-200/60 text-[8px] sm:text-[10px] font-bold tracking-widest">
               {time.label}
             </span>
           </div>
@@ -172,12 +227,14 @@ const EventCard = ({ event }) => {
       </div>
 
       <div className="relative z-10 w-full h-1 bg-white/10 rounded-full mb-6 overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute left-0 top-0 h-full bg-[#5399EF] rounded-full"
-        />
+        {statusInfo.status !== "Selesai" && (
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            className="absolute left-0 top-0 h-full bg-[#5399EF] rounded-full"
+          />
+        )}
       </div>
 
       <Link to={event.link} className="relative z-10 w-full">
@@ -393,7 +450,13 @@ export default function Hero() {
                 borderRadius: "24px",
               }}
             >
-              {dummyEvents.map((event) => (
+              {[...dummyEvents].sort((a, b) => {
+                const statusA = getEventStatusInfo(a).status;
+                const statusB = getEventStatusInfo(b).status;
+                if (statusA === "Selesai" && statusB !== "Selesai") return 1;
+                if (statusA !== "Selesai" && statusB === "Selesai") return -1;
+                return 0;
+              }).map((event) => (
                 <SwiperSlide key={event.id} className="rounded-[24px]">
                   <EventCard event={event} />
                 </SwiperSlide>

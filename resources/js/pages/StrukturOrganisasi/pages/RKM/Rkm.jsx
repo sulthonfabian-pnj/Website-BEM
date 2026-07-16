@@ -1,9 +1,9 @@
 import React from "react";
 
 import logo from "../../../../assets/images/logo/RKM.png";
-import kobid from "../../../../assets/images/logo/RKM.png";
-import deptSeniora from "../../../../assets/images/logo/Seniora.png";
-import deptKeroh from "../../../../assets/images/logo/Keroh.png";
+import kobid from "../../../../assets/images/rkm/kabid-rkm.jpg";
+import deptSeniora from "../../../../assets/images/rkm/dept-seniora.jpg";
+import deptKeroh from "../../../../assets/images/rkm/dept-kerohanian.jpg";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Rkm = () => {

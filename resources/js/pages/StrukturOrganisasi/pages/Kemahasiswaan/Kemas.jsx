@@ -1,9 +1,9 @@
 import React from "react";
 
 import logo from "../../../../assets/images/logo/Kemas.png";
-import kobid from "../../../../assets/images/logo/Kemas.png";
-import deptAdvok from "../../../../assets/images/logo/Advok.png";
-import deptPNK from "../../../../assets/images/logo/PNK.png";
+import kobid from "../../../../assets/images/kemas/kabid-kemas.png";
+import deptAdvok from "../../../../assets/images/kemas/dept-advok.png";
+import deptPNK from "../../../../assets/images/kemas/dept-pnk.png";
 import TemplateBidang from "../../../../components/TemplateBidang";
 
 const Kemas = () => {
