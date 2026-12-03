@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
 import { LuChevronLeft, LuChevronRight, LuCalendarDays } from "react-icons/lu";
 
 import logoSekre from "../../../../assets/images/logo/Sekum.png";
 import fotoSekre from "../../../../assets/images/biro/biro-sekum.jpg";
+import { PengurusSection } from "../../../../components/TemplateBidang";
 
 const Sekretaris = () => {
+  const [index, setIndex] = useState(0);
+
   const sekreData = {
     id: "sekretaris",
     namaBidang: "Biro Sekretaris Umum",
@@ -43,157 +45,147 @@ const Sekretaris = () => {
           "Penyusunan laporan pertanggungjawaban akhir kepengurusan BEM PNJ 2026 secara transparan untuk diserahkan kepada MPM PNJ dan birokrasi kampus.",
       },
     ],
+    pengurus: {
+      pimpinanLabel: "Kepala Biro",
+      kadep: {
+        nama: "Patricia Renatha Garadus",
+        jabatan: "Kepala Biro Sekretaris Umum",
+        prodi: "AN/D4 ABT/4D",
+      },
+      bph: [
+        { nama: "Diva Karunia Putri", jabatan: "BPH Kestari", prodi: "AN/D4 ABT/4A" },
+        { nama: "Novita Khairani", jabatan: "BPH Kestari", prodi: "AN/D4 BISPRO/4C" },
+        { nama: "Selandina Ardelia", jabatan: "BPH Kestari", prodi: "AN/D4 ABT/4D" },
+      ],
+      staf: [
+        { nama: "Margareth Mery Clara Manurung", jabatan: "Staf Kestari", prodi: "AK/D4 MK/2B" },
+        { nama: "Syafa Waldana Amini", jabatan: "Staf Kestari", prodi: "TS/D3 KS/2A" },
+        { nama: "Saluna Alya Sandhie", jabatan: "Staf Kestari", prodi: "AK/D4 MK/2B" },
+      ],
+    },
   };
 
-  // --- REUSABLE SLIDER COMPONENT ---
-  const ContentSlider = ({ items, title }) => {
-    const [index, setIndex] = useState(0);
-    const next = () => setIndex((p) => (p === items.length - 1 ? 0 : p + 1));
-    const prev = () => setIndex((p) => (p === 0 ? items.length - 1 : p - 1));
-    const bgImg = "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=60";
-
-    return (
-      <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-10 shadow-xl border bg-gradient-to-br from-[#01002A] to-slate-900 border-yellow-500/20 w-full group">
-        {/* Background photo overlay */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-overlay group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-          style={{ backgroundImage: `url(${bgImg})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent pointer-events-none" />
-
-        <div className="relative z-10 flex justify-between items-center mb-6 md:mb-8">
-          <div className="flex items-center gap-2 md:gap-3">
-            <div className="text-blue-400">
-              <LuCalendarDays className="text-xl md:text-2xl" />
-            </div>
-            <h3 className="text-sm md:text-lg font-black uppercase tracking-widest text-blue-400 font-syne">
-              {title}
-            </h3>
-          </div>
-          <div className="flex gap-1.5 md:gap-2">
-            <button
-              onClick={prev}
-              className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 hover:bg-yellow-500 text-white hover:text-blue-900 flex items-center justify-center border border-white/10 transition-all cursor-pointer"
-            >
-              <LuChevronLeft size={18} />
-            </button>
-            <button
-              onClick={next}
-              className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 hover:bg-yellow-500 text-white hover:text-blue-900 flex items-center justify-center border border-white/10 transition-all cursor-pointer"
-            >
-              <LuChevronRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div className="relative z-10 min-h-[140px] md:min-h-[160px] flex flex-col justify-center">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="space-y-3 md:space-y-4"
-            >
-              <h4 className="text-xl md:text-3xl font-black text-white leading-tight font-syne">
-                {items[index].nama}
-              </h4>
-              <p className="text-blue-100/80 text-sm md:text-lg leading-relaxed font-dm">
-                {items[index].deskripsi}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Indicators */}
-        <div className="relative z-10 flex gap-1.5 md:gap-2 mt-6 md:mt-8">
-          {items.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1 md:h-1.5 rounded-full transition-all duration-300 ${
-                index === i
-                  ? "w-6 md:w-8 bg-yellow-500"
-                  : "w-1.5 md:w-2 bg-white/10"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  };
+  const items = sekreData.agenda;
+  const next = () => setIndex((p) => (p === items.length - 1 ? 0 : p + 1));
+  const prev = () => setIndex((p) => (p === 0 ? items.length - 1 : p - 1));
 
   return (
-    <section className="py-12 md:py-20 bg-white min-h-screen relative overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H0V0zm0 0v40h2V0H0z' fill='%2301002A' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`
-        }} />
-        <motion.div
-          animate={{
-            x: [0, -60, 40, 0],
-            y: [0, 80, -60, 0],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 -left-48 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            x: [0, 60, -40, 0],
-            y: [0, -80, 40, 0],
-          }}
-          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-1/4 -right-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-5 relative z-10">
-        {/* HEADER SECTION */}
-        <div className="flex flex-col md:flex-row items-center gap-10 mb-16 md:mb-20">
-          {/* TEKS & DESKRIPSI (Order 1: Atas di Mobile, Kiri di Laptop) */}
-          <div className="flex-1 text-center md:text-left order-1">
+    <div className="space-y-8 pb-16 relative overflow-hidden">
+      {/* HEADER CARD */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55 }}
+        className="relative p-6 md:p-10 bg-white rounded-3xl border border-slate-200/70 shadow-sm overflow-hidden"
+      >
+        <div className="flex flex-col lg:flex-row items-center gap-10">
+          <div className="flex-1 order-1 flex flex-col items-center lg:items-start">
             <img
               src={sekreData.logo}
-              alt="Logo Sekretaris"
-              className="w-16 md:w-24 mb-4 md:mb-6 mx-auto md:mx-0 object-contain"
+              alt="Logo Sekretaris Umum"
+              className="w-16 md:w-24 mb-4 md:mb-6 object-contain mx-auto lg:mx-0"
             />
-            <h1 className="text-3xl md:text-6xl font-black text-[#01002A] font-syne uppercase leading-[1.1] md:leading-[0.9]">
-              Biro Sekretaris <span className="text-blue-500">Umum</span>
+            <h1 className="text-2xl md:text-5xl font-black text-[#01002A] leading-tight font-syne uppercase text-center lg:text-left">
+              Biro Sekretaris <span className="text-[#5399EF]">Umum</span>
             </h1>
-            <p className="text-yellow-600 font-bold mt-3 md:mt-4 tracking-[0.2em] uppercase text-[10px] md:text-sm">
+            <p className="text-[#5399EF] font-bold mt-2 md:mt-3 tracking-[0.2em] uppercase text-xs md:text-sm font-syne">
               {sekreData.tahun} • #SimpulPerubahan
             </p>
 
-            <div className="mt-6 md:mt-8 border-l-4 border-yellow-500 pl-4 md:pl-6 py-1 md:py-2 text-left max-w-lg mx-auto md:mx-0">
-              <p className="text-slate-400 italic font-medium text-sm md:text-lg mb-2 font-dm">
+            <div className="mt-6 md:mt-8 border-l-4 border-[#f9d506] pl-4 md:pl-6 py-1 md:py-2 text-left w-full">
+              <p className="text-slate-400 italic font-medium text-sm md:text-base mb-2 font-dm">
                 "{sekreData.tagline}"
               </p>
-              <p className="text-slate-700 text-lg md:text-2xl font-bold leading-snug font-syne">
+              <p className="text-slate-700 text-base md:text-xl font-bold leading-snug font-syne">
                 {sekreData.deskripsiUtama}
               </p>
             </div>
           </div>
 
           <div className="w-full max-w-[280px] md:max-w-sm order-2">
-            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[3rem] overflow-hidden border-4 border-yellow-400 shadow-xl relative group">
+            <div className="aspect-[4/5] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border-4 border-[#f9d506] shadow-xl relative group mx-auto bg-[#01002A]">
               <img
                 src={sekreData.fotoKabid}
                 alt="Sekretaris Umum"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#01002A]/60 to-transparent" />
             </div>
           </div>
         </div>
+      </motion.section>
 
-        <div className="w-full">
-          <ContentSlider
-            items={sekreData.agenda}
-            title="Daftar Agenda Sekretaris Umum"
-          />
+      {/* AGENDA SLIDER */}
+      <div className="relative overflow-hidden rounded-[2rem] p-6 md:p-10 shadow-xl border bg-gradient-to-br from-[#01002A] to-[#081b4b] border-[#5399EF]/25 w-full group">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+          style={{ backgroundImage: `url('/images/forka/pra-forka-02.webp')` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#01002A] via-[#01002A]/70 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 flex justify-between items-center mb-6 md:mb-8">
+          <div className="flex items-center gap-2 md:gap-3">
+            <LuCalendarDays className="text-xl md:text-2xl text-[#f9d506]" />
+            <h3 className="text-sm md:text-lg font-black uppercase tracking-widest text-[#f9d506] font-syne">
+              Daftar Agenda Sekretaris Umum
+            </h3>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={prev}
+              aria-label="Agenda sebelumnya"
+              className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 hover:bg-[#f9d506] text-white hover:text-[#01002A] flex items-center justify-center border border-white/15 transition-all cursor-pointer"
+            >
+              <LuChevronLeft size={18} />
+            </button>
+            <button
+              onClick={next}
+              aria-label="Agenda berikutnya"
+              className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 hover:bg-[#f9d506] text-white hover:text-[#01002A] flex items-center justify-center border border-white/15 transition-all cursor-pointer"
+            >
+              <LuChevronRight size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 min-h-[140px] md:min-h-[160px] flex flex-col justify-center text-left">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-3"
+            >
+              <h4 className="text-xl md:text-3xl font-black text-white leading-tight font-syne">
+                {items[index].nama}
+              </h4>
+              <p className="text-blue-100/85 text-sm md:text-base leading-relaxed font-dm">
+                {items[index].deskripsi}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="relative z-10 flex gap-2 mt-6 md:mt-8">
+          {items.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIndex(i)}
+              aria-label={`Agenda ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                index === i ? "w-8 bg-[#f9d506]" : "w-2 bg-white/20"
+              }`}
+            />
+          ))}
         </div>
       </div>
-    </section>
+
+      {/* SUSUNAN PENGURUS */}
+      <PengurusSection
+        pengurus={sekreData.pengurus}
+        title="Pengurus Biro Sekretaris Umum"
+      />
+    </div>
   );
 };
 
