@@ -1,59 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Web BEM PNJ 2026 - Kabinet Simpul Perubahan
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Repository ini berisi kode sumber resmi untuk website BEM PNJ 2026 Kabinet **Simpul Perubahan**. Sistem ini dibangun menggunakan **Laravel 11** di sisi backend sebagai stateless API, dan **React (Vite) + Tailwind CSS + Framer Motion** di sisi frontend (Single Page Application).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Panduan Setup Lokal (Development)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Ikuti langkah-langkah di bawah ini untuk menjalankan project ini di komputer lokal Anda:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Persyaratan Sistem
+Pastikan komputer Anda sudah terinstal:
+- PHP >= 8.2 (dengan extension PDO, OpenSSL, MBString, XML, dll.)
+- Composer (Dependency Manager PHP)
+- Node.js >= 18 & npm
+- Database (SQLite, MySQL, atau Laragon)
 
-## Learning Laravel
+### 2. Kloning Repository
+```bash
+git clone https://github.com/username/repository-name.git
+cd web-bem
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 3. Install Dependensi
+**Backend (PHP):**
+```bash
+composer install
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Frontend (JavaScript):**
+```bash
+npm install
+```
 
-## Laravel Sponsors
+### 4. Konfigurasi Environment (`.env`)
+Salin berkas `.env.example` menjadi `.env`:
+```bash
+cp .env.example .env
+```
+Buka file `.env` yang baru dibuat dan sesuaikan pengaturannya:
+- Atur database Anda (secara default menggunakan SQLite atau MySQL).
+- Masukkan kredensial **Cloudinary** Anda untuk fitur upload gambar di admin panel:
+  ```env
+  CLOUDINARY_URL=cloudinary://...
+  CLOUDINARY_CLOUD_NAME=...
+  CLOUDINARY_API_KEY=...
+  CLOUDINARY_API_SECRET=...
+  ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 5. Generate Application Key
+```bash
+php artisan key:generate
+```
 
-### Premium Partners
+### 6. Migrasi & Seeder Database
+Jalankan migrasi tabel beserta data contoh awal (seperti akun admin default):
+```bash
+php artisan migrate --seed
+```
+*Catatan:* Akun administrator default yang dibuat oleh seeder adalah:
+- **Email:** `test@example.com`
+- **Password:** `password`
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 7. Jalankan Server Lokal
+Untuk menjalankan project ini, Anda perlu menjalankan **dua server secara bersamaan**:
 
-## Contributing
+**Jalankan Laravel API Server:**
+```bash
+php artisan serve
+```
+*(Server backend akan berjalan di http://127.0.0.1:8000)*
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Jalankan Vite Dev Server (React):**
+```bash
+npm run dev
+```
+*(Server frontend akan berjalan di http://localhost:5173)*
 
-## Code of Conduct
+Buka browser Anda dan akses **http://localhost:5173** (Vite Dev Server) untuk melihat aplikasinya secara interaktif dengan fitur Hot Module Replacement (HMR).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 📦 Panduan Kompilasi & Produksi (Build)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Sebelum mendeploy aplikasi ke server hosting, jalankan kompilasi aset React ke versi produksi:
+```bash
+npm run build
+```
+Hasil kompilasi akan diletakkan secara otomatis di folder `public/build/`. Pastikan folder ini diikutsertakan saat proses deploy.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## ☁️ Panduan Deploy ke Shared Hosting (Contoh: InfinityFree)
+
+Jika Anda mendeploy ke shared hosting cPanel/InfinityFree dengan menaruh semua file langsung di folder **`htdocs/`**, ikuti langkah-langkah berikut:
+
+### 1. Persiapan File ZIP Lokal
+1. Hapus folder `node_modules/` (karena ukurannya sangat besar dan melampaui batas inode hosting).
+2. Jalankan perintah optimasi Composer lokal:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   ```
+3. Kompres seluruh file project ke dalam file ZIP (kecualikan installer `.msi` atau `.zip` yang tidak terpakai).
+
+### 2. Ekstrak Berkas di Hosting
+Unggah berkas ZIP tersebut ke folder `htdocs/` utama di cPanel/InfinityFree Anda, lalu ekstrak. Pastikan struktur foldernya berada langsung di root `htdocs/` (misalnya: `/htdocs/app`, `/htdocs/bootstrap`, `/htdocs/public`, dll.).
+
+### 3. Konfigurasi Redireksi `.htaccess` di Folder `htdocs/`
+Karena titik masuk aplikasi Laravel berada di `/htdocs/public/index.php`, buat berkas **`.htaccess`** langsung di dalam folder **`htdocs/`** (satu level dengan folder `app`, `bootstrap`, dll.) dan tambahkan kode berikut untuk mengarahkan seluruh lalu lintas data ke folder `public/` secara transparan:
+
+```apache
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Mengarahkan seluruh traffic masuk ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+```
+
+### 4. Konfigurasi Produksi `.env` di Hosting
+Edit berkas `.env` yang ada di server hosting Anda dan sesuaikan:
+- `APP_ENV=production` dan `APP_DEBUG=false`.
+- `APP_URL=https://nama-domain-anda.com`.
+- Masukkan kredensial database MySQL hosting Anda (sesuaikan database host, username, database name, dan password dari cPanel).
+
+### 5. Hapus Berkas Default Hosting
+Hapus berkas bawaan hosting seperti `index2.html` atau `default.php` yang ada di dalam `htdocs/` agar tidak memblokir jalannya file `.htaccess` Laravel.

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import toast from "react-hot-toast";
 
 const WaIcon = () => (
   <svg
@@ -38,9 +37,9 @@ const CONTACT_OPTIONS = [
   {
     id: 4,
     title: "WhatsApp BEM PNJ",
-    desc: "Chat langsung dengan pengurus",
+    desc: "Chat langsung dengan pengurus (0813-8633-6243)",
     icon: <WaIcon />,
-    url: "https://wa.me/6281290000000?text=Halo%20Advokasi%20BEM%20PNJ,%20saya%20ingin%20menyampaikan%20aspirasi...",
+    url: "https://wa.me/6281386336243?text=Halo%20Advokasi%20BEM%20PNJ,%20saya%20ingin%20menyampaikan%20aspirasi...",
   },
 ];
 
@@ -86,19 +85,19 @@ const RuangAdvok = () => {
     e.preventDefault();
 
     if (!isAnonim && nama.trim() === "") {
-      toast.warning("Mohon isi nama kamu, atau centang 'Kirim secara anonim'.");
+      toast.error("Mohon isi nama kamu, atau centang 'Kirim secara anonim'.");
       return;
     }
     if (jurusan === "") {
-      toast.warning("Mohon pilih Jurusan terlebih dahulu.");
+      toast.error("Mohon pilih Jurusan terlebih dahulu.");
       return;
     }
     if (kategori === "") {
-      toast.warning("Mohon pilih Kategori terlebih dahulu.");
+      toast.error("Mohon pilih Kategori terlebih dahulu.");
       return;
     }
     if (pesan.trim() === "") {
-      toast.warning("Kolom Aspirasi / Masukan tidak boleh kosong.");
+      toast.error("Kolom Aspirasi / Masukan tidak boleh kosong.");
       return;
     }
 
@@ -158,8 +157,6 @@ const RuangAdvok = () => {
 
   return (
     <section className="py-20 lg:py-32 overflow-hidden" id="aspirasi" style={{ background: "linear-gradient(135deg, #000022 0%, #000055 100%)" }}>
-      <ToastContainer position="top-right" autoClose={3000} />
-
       <div className="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <motion.div
           initial={{ opacity: 0, x: -30 }}

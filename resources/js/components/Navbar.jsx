@@ -285,9 +285,50 @@ export default function Navbar({ onSearchOpen }) {
 
         {/* ACTION BUTTONS */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Desktop Search Button */}
           <button
+            type="button"
+            onClick={() => onSearchOpen?.()}
+            aria-label="Cari di website BEM PNJ"
+            className={`hidden lg:inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+              scrolled || !hasDarkHeader
+                ? "bg-slate-100/80 hover:bg-slate-200/70 text-[#01002A] border-slate-200/80"
+                : "bg-white/10 hover:bg-white/20 text-white border-white/15 backdrop-blur-md"
+            }`}
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            <SearchIcon />
+            <span>Cari...</span>
+            <kbd
+              className={`px-1.5 py-0.5 text-[10px] font-bold rounded-md border ${
+                scrolled || !hasDarkHeader
+                  ? "bg-white text-slate-500 border-slate-200"
+                  : "bg-white/15 text-white/80 border-white/20"
+              }`}
+            >
+              Ctrl K
+            </kbd>
+          </button>
+
+          {/* Mobile Search Icon Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onSearchOpen?.();
+            }}
+            aria-label="Cari di website BEM PNJ"
+            className="lg:hidden p-2 rounded-xl transition-all duration-200 hover:bg-[#5399EF]/10 cursor-pointer"
+            style={{ color: textColor }}
+          >
+            <SearchIcon />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-xl transition-all duration-200 hover:bg-[#5399EF]/10"
+            aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+            className="lg:hidden p-2 rounded-xl transition-all duration-200 hover:bg-[#5399EF]/10 cursor-pointer"
             style={{ color: textColor }}
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
@@ -311,6 +352,23 @@ export default function Navbar({ onSearchOpen }) {
             }}
           >
             <div className="px-4 py-4 flex flex-col gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onSearchOpen?.();
+                }}
+                className="flex items-center justify-between py-2.5 px-4 mb-2 rounded-xl text-sm font-medium bg-slate-100/90 hover:bg-slate-200/70 text-slate-600 transition-colors cursor-pointer"
+                style={{ fontFamily: "'DM Sans', sans-serif" }}
+              >
+                <span className="flex items-center gap-2.5">
+                  <SearchIcon />
+                  <span>Cari berita, dokumen, info...</span>
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slate-400 border border-slate-200">
+                  Cari
+                </span>
+              </button>
               {NAV_LINKS.map((link, i) => {
                 if (link.hasDropdown) {
                   return (

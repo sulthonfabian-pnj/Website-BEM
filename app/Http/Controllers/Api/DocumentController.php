@@ -36,7 +36,7 @@ class DocumentController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'file_url' => 'required|url|max:255',
+            'file_url' => ['required', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)/i'],
             'description' => 'nullable|string',
             'category' => 'nullable|string|max:100',
         ]);
@@ -64,7 +64,7 @@ class DocumentController extends Controller
 
         $validated = $request->validate([
             'title' => 'sometimes|required|string|max:255',
-            'file_url' => 'sometimes|required|url|max:255',
+            'file_url' => ['sometimes', 'required', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)/i'],
             'description' => 'nullable|string',
             'category' => 'nullable|string|max:100',
         ]);

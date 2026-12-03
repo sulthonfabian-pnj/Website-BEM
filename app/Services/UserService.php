@@ -61,8 +61,12 @@ class UserService
         $user->currentAccessToken()->delete();
     }
 
-    public function updateUser(string $id, array $data)
+    public function updateUser(string $id, array $data, User $currentUser)
     {
+        if ($currentUser->role !== 'SuperAdmin') {
+            abort(403, 'Hanya SuperAdmin yang dapat memperbarui akun pengguna.');
+        }
+
         $user = $this->userRepository->findById($id);
 
         if (empty($data['password'])) {
@@ -74,6 +78,10 @@ class UserService
 
     public function deleteUser(string $id, User $currentUser)
     {
+        if ($currentUser->role !== 'SuperAdmin') {
+            abort(403, 'Hanya SuperAdmin yang dapat menghapus akun pengguna.');
+        }
+
         $user = $this->userRepository->findById($id);
 
         if ($currentUser->id === $user->id) {

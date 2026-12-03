@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Beasiswa Data Print",
+    "provider": "DataPrint",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh DataPrint. Status saat ini: Pendaftaran Dibuka.",
+    "apply_url": "https://beasiswadataprint.com/formulir-pendaftaran/",
+    "status": "Buka",
+    "deadline": "2026-09-18"
+  },
+  {
+    "title": "Beasiswa Bakti GYA",
+    "provider": "Global Youth Action",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh Global Youth Action. Status saat ini: Pendaftaran Dibuka.",
+    "apply_url": "https://globalyouthaction.com/competitions/beasiswabakti-2026",
+    "status": "Buka",
+    "deadline": "2026-08-15"
+  },
+  {
+    "title": "Beasiswa Smartpath",
+    "provider": "Smartpath",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh Smartpath. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://s.id/BeasiswaSP26",
+    "status": "Tutup",
+    "deadline": "2026-06-15"
+  },
+  {
+    "title": "Beasiswa Pendidikan Ayo Pintar",
+    "provider": "Ayo Pintar",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh Ayo Pintar. Status saat ini: Pendaftaran Dibuka.",
+    "apply_url": "https://www.ayopintar.com/",
+    "status": "Buka",
+    "deadline": "2026-08-26"
+  },
+  {
+    "title": "Afrina Scholarship 2026",
+    "provider": "Afrina Academy",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh Afrina Academy. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://docs.google.com/forms/d/e/1FAIpQLSdVTnM7lmGsC8G6eu5WH_gdBS2GmUjjJ7kPrt73MCwFiD3hXA/viewform",
+    "status": "Tutup",
+    "deadline": "2026-06-15"
+  },
+  {
+    "title": "Glow and Lovely Bintang Beasiswa",
+    "provider": "Glow & Lovely",
+    "description": "Program beasiswa cakupan Parsial yang diselenggarakan oleh Glow & Lovely. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://shop-id-glowandlovely.com/id/glowandlovely/35706",
+    "status": "Tutup",
+    "deadline": "2026-07-15"
+  },
+  {
+    "title": "Beasiswa U-Go Scholarship Program",
+    "provider": "INOTEK Foundation",
+    "description": "Program beasiswa cakupan Full yang diselenggarakan oleh INOTEK Foundation. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://bit.ly/PendaftaranBeasiswaU-Go2025",
+    "status": "Tutup",
+    "deadline": "2026-06-06"
+  },
+  {
+    "title": "Beasiswa Astra1st 2026",
+    "provider": "ASTRA",
+    "description": "Program beasiswa cakupan Full yang diselenggarakan oleh ASTRA. Status saat ini: Pendaftaran Dibuka.",
+    "apply_url": "https://career.astra.co.id/activity?token=eyJJZCI6MTQwMDksIlN0YXJ0IjoiMTIvMDMvMjAyNiIsIkVuZCI6IjEwLzA1LzIwMjYifQ%3D%3D&media=Instagram",
+    "status": "Buka",
+    "deadline": "2026-07-31"
+  },
+  {
+    "title": "Paragon Scholarship Program",
+    "provider": "ParagonCorp",
+    "description": "Program beasiswa cakupan Full yang diselenggarakan oleh ParagonCorp. Status saat ini: Segera Dibuka (Soon).",
+    "apply_url": "https://www.canva.com/design/DAGt33wgmM4/TFLfbaPqzhcgvhd3jNPrig/view?utm_content=DAGt33wgmM4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h6f7b7d686d",
+    "status": "Buka",
+    "deadline": "2026-08-31"
+  },
+  {
+    "title": "Beasiswa GrabScholar",
+    "provider": "Grab Indonesia",
+    "description": "Program beasiswa cakupan Full yang diselenggarakan oleh Grab Indonesia. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://www.benihbaik.com/beasiswa-grab",
+    "status": "Tutup",
+    "deadline": "2026-07-19"
+  },
+  {
+    "title": "Beasiswa Unggulan - Mahasiswa & Masyarakat Berprestasi",
+    "provider": "Kementerian Pendidikan RI",
+    "description": "Program beasiswa cakupan Full yang diselenggarakan oleh Kementerian Pendidikan RI. Status saat ini: Pendaftaran Ditutup.",
+    "apply_url": "https://luarkampus.id/storage/scholarship-attachments/01JZPK1879GCXAQXDG7WEHSSAC.pdf",
+    "status": "Tutup",
+    "deadline": "2026-05-25"
+  }
+]

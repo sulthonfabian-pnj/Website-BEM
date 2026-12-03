@@ -16,14 +16,14 @@ class PostService
         return new Cloudinary(config('services.cloudinary.url') ?? env('CLOUDINARY_URL'));
     }
 
-    public function getAll(?string $search, ?string $category, int $perPage = 10)
+    public function getAll(?string $search, ?string $category, int $perPage = 10, bool $onlyPublished = true, ?string $status = null, string $sort = 'terbaru')
     {
-        return $this->postRepository->getPaginated($search, $category, $perPage);
+        return $this->postRepository->getPaginated($search, $category, $perPage, $onlyPublished, $status, $sort);
     }
 
-    public function getByIdOrSlug(string $identifier)
+    public function getByIdOrSlug(string $identifier, bool $onlyPublished = false)
     {
-        return $this->postRepository->findByIdOrSlug($identifier);
+        return $this->postRepository->findByIdOrSlug($identifier, $onlyPublished);
     }
 
     public function createPost(array $data, string $userId)

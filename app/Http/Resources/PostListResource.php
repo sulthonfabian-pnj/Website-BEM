@@ -17,8 +17,10 @@ class PostListResource extends JsonResource
             'type'              => $this->type,
             'status'            => $this->status,
             'thumbnail'         => $this->thumbnail,
+            'link'              => $this->link,
             'event_date'        => $this->event_date ? $this->event_date->format('d M Y H:i') : null,
 
+            'excerpt'           => $this->excerpt ?: 'Tidak ada deskripsi singkat.',
             'short_description' => $this->excerpt ?: 'Tidak ada deskripsi singkat.',
 
             'creator_name'      => $this->creator->username ?? 'System',

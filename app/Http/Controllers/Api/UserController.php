@@ -66,7 +66,7 @@ class UserController extends Controller
             'role' => 'sometimes|required|in:Admin,SuperAdmin',
         ]);
 
-        $user = $this->userService->updateUser($id, $validated);
+        $user = $this->userService->updateUser($id, $validated, $request->user());
 
         return response()->json([
             'message' => 'User berhasil diperbarui.',

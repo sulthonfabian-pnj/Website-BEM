@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -27,6 +27,7 @@ const Bpp = lazy(() => import("./pages/StrukturOrganisasi/pages/BPP/Bpp"));
 const Sekertaris = lazy(() => import("./pages/StrukturOrganisasi/pages/Sekertaris/Sekertaris"));
 const Rkm = lazy(() => import("./pages/StrukturOrganisasi/pages/RKM/Rkm"));
 const Kominfo = lazy(() => import("./pages/StrukturOrganisasi/pages/Kominfo/Kominfo"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 const LoadingSpinner = () => (
   <div className="min-h-screen bg-[#01002A] flex items-center justify-center">
@@ -67,6 +68,7 @@ const App = () => {
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route
               path="dashboard"
               element={
@@ -116,6 +118,15 @@ const App = () => {
               }
             />
           </Route>
+
+          <Route
+            path="*"
+            element={
+              <PageTransition>
+                <NotFoundPage />
+              </PageTransition>
+            }
+          />
         </Routes>
       </Suspense>
     </>

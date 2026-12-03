@@ -13,6 +13,7 @@ export default function Posts() {
     isError,
   } = usePosts({
     per_page: 20,
+    scope: "public",
   });
 
   const rawPosts = responseData?.data || [];

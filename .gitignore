@@ -24,3 +24,8 @@ Homestead.yaml
 Thumbs.db
 /FE/
 /BE/
+*.zip
+/*.zip
+/resources/js/assets/images.zip
+*.msi
+/*.msi

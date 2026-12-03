@@ -14,11 +14,18 @@ class PostController extends Controller
 
     public function index(Request $request)
     {
-        $perPage = $request->query('per_page', 10);
+        $perPage = (int) $request->query('per_page', 10);
         $search = $request->query('search');
         $category = $request->query('category');
+        $status = $request->query('status');
+        $sort = $request->query('sort', 'terbaru');
 
-        $posts = $this->postService->getAll($search, $category, $perPage);
+        $isAdminAuthenticated = $request->user('sanctum') !== null;
+        $scope = $request->query('scope');
+        // Public requests always see Published only; authenticated admins see all statuses unless ?scope=public is explicitly passed
+        $onlyPublished = !$isAdminAuthenticated || $scope === 'public';
+
+        $posts = $this->postService->getAll($search, $category, $perPage, $onlyPublished, $status, $sort);
 
         return PostListResource::collection($posts);
     }
@@ -30,7 +37,7 @@ class PostController extends Controller
             'category'            => 'required|in:News,Orasi,Prestasi,Event',
             'status'              => 'required|in:Draft,Published,Archived',
             'type'                => 'nullable|string',
-            'thumbnail'           => 'nullable|url', 
+            'thumbnail'           => 'nullable|string|max:500', 
             'thumbnail_public_id' => 'nullable|string',
             'content'             => 'required_if:category,News,Orasi|nullable|string',
             'link'                => 'required_if:category,Prestasi|nullable|url',
@@ -45,9 +52,12 @@ class PostController extends Controller
         ], 201);
     }
 
-    public function show(string $identifier)
+    public function show(Request $request, string $identifier)
     {
-        return new PostResource($this->postService->getByIdOrSlug($identifier));
+        $isAdminAuthenticated = $request->user('sanctum') !== null;
+        $onlyPublished = !$isAdminAuthenticated || $request->query('scope') === 'public';
+
+        return new PostResource($this->postService->getByIdOrSlug($identifier, $onlyPublished));
     }
 
     public function update(Request $request, string $id)
@@ -57,7 +67,7 @@ class PostController extends Controller
             'category'            => 'sometimes|required|in:News,Orasi,Prestasi,Event',
             'status'              => 'sometimes|required|in:Draft,Published,Archived',
             'type'                => 'nullable|string',
-            'thumbnail'           => 'nullable|url',
+            'thumbnail'           => 'nullable|string|max:500',
             'thumbnail_public_id' => 'nullable|string',
             'content'             => 'nullable|string',
             'link'                => 'nullable|url',
