@@ -29,3 +29,6 @@ Thumbs.db
 /resources/js/assets/images.zip
 *.msi
 /*.msi
+/node_update.msi
+/.env.infinityfree
+/dist-infinityfree/

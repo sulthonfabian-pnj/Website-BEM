@@ -1,0 +1,47 @@
+# =============================================================================
+# Root .htaccess untuk InfinityFree / shared hosting
+# DocumentRoot terkunci di /htdocs, jadi semua request diarahkan ke /public.
+# File public/.htaccess TIDAK diubah.
+# =============================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Teruskan header Authorization & XSRF ke PHP (Sanctum).
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # ---------------------------------------------------------------------
+    # 1. Storage publik tanpa symlink()
+    #    /storage/foo.jpg -> /storage/app/public/foo.jpg
+    # ---------------------------------------------------------------------
+    RewriteRule ^storage/.*\.(?:php|phtml|phar|htaccess|env|ini)$ - [F,L,NC]
+    RewriteRule ^storage/app/public/ - [L]
+    RewriteRule ^storage/app/ - [F,L,NC]
+    RewriteRule ^storage/(?:framework|logs)(?:/|$) - [F,L,NC]
+    RewriteRule ^storage/(.*)$ storage/app/public/$1 [L]
+
+    # ---------------------------------------------------------------------
+    # 2. Blokir file/folder sensitif
+    # ---------------------------------------------------------------------
+    RewriteRule ^\.(?!well-known/).* - [F,L,NC]
+    RewriteRule ^(?:app|bootstrap|config|database|routes|resources|tests|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule ^public/(?:\.env|\.git|app|bootstrap|config|database|routes|resources|tests|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md|ROADMAP_PENGERJAAN\.md|Dockerfile|node_update\.msi)$ - [F,L,NC]
+    RewriteRule \.(?:env|log|sql|bak|old|msi|zip|ini|htaccess|htpasswd)$ - [F,L,NC]
+
+    # ---------------------------------------------------------------------
+    # 3. Semua request lain masuk ke public/
+    # ---------------------------------------------------------------------
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^public(?:/|$) - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>

@@ -10,7 +10,7 @@ class ImageUploadController extends Controller
 {
     private function cloudinary()
     {
-        return new Cloudinary(config('services.cloudinary.url') ?? env('CLOUDINARY_URL'));
+        return new Cloudinary(config('services.cloudinary.url'));
     }
 
     public function generateSignature(Request $request)
@@ -31,16 +31,16 @@ class ImageUploadController extends Controller
         }
         $stringToSign = rtrim($stringToSign, '&');
 
-        $apiSecret = env('CLOUDINARY_API_SECRET');
+        $apiSecret = config('services.cloudinary.api_secret');
         $signature = sha1($stringToSign . $apiSecret);
 
         return response()->json([
             'signature'  => $signature,
             'timestamp'  => $timestamp,
-            'api_key'    => env('CLOUDINARY_API_KEY'),
-            'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),
+            'api_key'    => config('services.cloudinary.api_key'),
+            'cloud_name' => config('services.cloudinary.cloud_name'),
             'folder'     => $folder,
-            'upload_url' => 'https://api.cloudinary.com/v1_1/' . env('CLOUDINARY_CLOUD_NAME') . '/image/upload'
+            'upload_url' => 'https://api.cloudinary.com/v1_1/' . config('services.cloudinary.cloud_name') . '/image/upload'
         ]);
     }
 

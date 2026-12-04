@@ -90,39 +90,53 @@ Hasil kompilasi akan diletakkan secara otomatis di folder `public/build/`. Pasti
 
 ---
 
-## ☁️ Panduan Deploy ke Shared Hosting (Contoh: InfinityFree)
+## ☁️ Panduan Deploy ke Shared Hosting (InfinityFree)
 
-Jika Anda mendeploy ke shared hosting cPanel/InfinityFree dengan menaruh semua file langsung di folder **`htdocs/`**, ikuti langkah-langkah berikut:
+InfinityFree terkunci di DocumentRoot `/htdocs`, memblokir `PUT`/`PATCH`/`DELETE`, dan tidak menyediakan `symlink()`/SSH. Repositori ini sudah disiapkan untuk kondisi tersebut.
 
-### 1. Persiapan File ZIP Lokal
-1. Hapus folder `node_modules/` (karena ukurannya sangat besar dan melampaui batas inode hosting).
-2. Jalankan perintah optimasi Composer lokal:
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   ```
-3. Kompres seluruh file project ke dalam file ZIP (kecualikan installer `.msi` atau `.zip` yang tidak terpakai).
-
-### 2. Ekstrak Berkas di Hosting
-Unggah berkas ZIP tersebut ke folder `htdocs/` utama di cPanel/InfinityFree Anda, lalu ekstrak. Pastikan struktur foldernya berada langsung di root `htdocs/` (misalnya: `/htdocs/app`, `/htdocs/bootstrap`, `/htdocs/public`, dll.).
-
-### 3. Konfigurasi Redireksi `.htaccess` di Folder `htdocs/`
-Karena titik masuk aplikasi Laravel berada di `/htdocs/public/index.php`, buat berkas **`.htaccess`** langsung di dalam folder **`htdocs/`** (satu level dengan folder `app`, `bootstrap`, dll.) dan tambahkan kode berikut untuk mengarahkan seluruh lalu lintas data ke folder `public/` secara transparan:
-
-```apache
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    
-    # Mengarahkan seluruh traffic masuk ke folder public/
-    RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L]
-</IfModule>
+### 1. Build Aset & Siapkan Vendor Produksi
+```bash
+npm run build
 ```
+Jalankan `composer install --no-dev --optimize-autoloader` pada **salinan proyek produksi** (jangan di proyek development agar paket dev tetap tersedia). Jangan upload `node_modules/`, `.git/`, `tests/`, `node_update.msi`, atau `resources/js/assets/images.zip`.
 
-### 4. Konfigurasi Produksi `.env` di Hosting
-Edit berkas `.env` yang ada di server hosting Anda dan sesuaikan:
-- `APP_ENV=production` dan `APP_DEBUG=false`.
-- `APP_URL=https://nama-domain-anda.com`.
-- Masukkan kredensial database MySQL hosting Anda (sesuaikan database host, username, database name, dan password dari cPanel).
+Pastikan `VITE_URL_APPS_SCRIPT` di `.env` lokal sudah terisi sebelum build (nilainya ikut ter-bundle dan dipakai form aspirasi). `VITE_API_URL` cukup `/api`; jika berisi URL localhost, build production otomatis memakai `/api`.
 
-### 5. Hapus Berkas Default Hosting
-Hapus berkas bawaan hosting seperti `index2.html` atau `default.php` yang ada di dalam `htdocs/` agar tidak memblokir jalannya file `.htaccess` Laravel.
+### 2. Packaging Otomatis
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\prepare-infinityfree.ps1 -Force
+```
+Script akan memvalidasi ukuran `public/build/assets`, menyalin file wajib ke `dist-infinityfree/`, membuang log/cache lama, dan menghitung estimasi inode. Gunakan `-CheckOnly` untuk validasi tanpa menyalin.
+
+### 3. Upload ke Hosting
+Upload **isi** `dist-infinityfree/` ke `/htdocs` via FileZilla. Struktur akhir harus seperti `/htdocs/app`, `/htdocs/public`, `/htdocs/vendor`, `/htdocs/.htaccess`, dan seterusnya.
+
+### 4. Konfigurasi `.env` di Server
+Salin `.env.infinityfree.example` menjadi `.env` di `/htdocs`, lalu isi:
+- `APP_KEY` (generate lokal: `php artisan key:generate --show`)
+- `APP_URL=https://domain-anda.infinityfreeapp.com`
+- Kredensial MySQL dari cPanel InfinityFree
+- Kredensial Cloudinary
+- `PKM_FULL_PDF_URL` bila memakai Google Drive
+
+Root `.htaccess` sudah menangani redirect ke `public/`, proteksi file sensitif, dan `/storage/*` tanpa symlink.
+
+### 5. Import Database MySQL
+Export database lokal (`mysqldump`/phpMyAdmin) lalu import ke database InfinityFree. Tidak ada `php artisan migrate` di server.
+
+Jika `panduan-pkm-2026-full.pdf` (12.2 MB) sudah terlanjur ada di database, update URL-nya lewat menu admin atau jalankan SQL:
+```sql
+UPDATE documents
+SET file_url = 'https://drive.google.com/uc?export=download&id=FILE_ID'
+WHERE file_url = '/docs/panduan-pkm-2026-full.pdf';
+```
+File PDF 12.2 MB tidak boleh diupload; script packaging otomatis mengecualikannya.
+
+### 6. Hapus Berkas Default Hosting
+Hapus `index2.html`, `default.php`, atau halaman bawaan lain di `/htdocs` agar tidak menutupi `.htaccess` Laravel.
+
+> Catatan: `resources/js/lib/axios.js` otomatis mengubah `PUT`/`PATCH`/`DELETE` menjadi `POST` + `_method` + `X-HTTP-Method-Override`, jadi CRUD admin tetap berjalan di InfinityFree.
+
+> **SSL & permission:** aktifkan SSL gratis InfinityFree dan akses situs via `https://` (template `.env` memakai `SESSION_SECURE_COOKIE=true`). Setelah upload, pastikan folder `storage/` dan `bootstrap/cache/` writable (umumnya 755 atau 775).
+
+> **Opsional (repo):** `node_update.msi` dan `public/docs/panduan-pkm-2026-full.pdf` masih tracked di Git. Untuk mengurangi ukuran repo, jalankan `git rm --cached node_update.msi public/docs/panduan-pkm-2026-full.pdf` (file lokal tetap ada). Script packaging sudah mengecualikan keduanya.

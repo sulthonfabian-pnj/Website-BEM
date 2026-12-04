@@ -13,7 +13,7 @@ class PostService
 
     private function cloudinary()
     {
-        return new Cloudinary(config('services.cloudinary.url') ?? env('CLOUDINARY_URL'));
+        return new Cloudinary(config('services.cloudinary.url'));
     }
 
     public function getAll(?string $search, ?string $category, int $perPage = 10, bool $onlyPublished = true, ?string $status = null, string $sort = 'terbaru')

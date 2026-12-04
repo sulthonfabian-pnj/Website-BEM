@@ -135,7 +135,10 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'title' => 'Buku Panduan Lengkap PKM 2026 (Versi Full)',
-                'file_url' => '/docs/panduan-pkm-2026-full.pdf',
+                // File lokal berukuran 12.2 MB dan tidak boleh diupload ke InfinityFree.
+                // Set PKM_FULL_PDF_URL ke direct-download Google Drive di .env sebelum
+                // menjalankan seeder, atau update lewat menu admin setelah deploy.
+                'file_url' => env('PKM_FULL_PDF_URL') ?: '/docs/panduan-pkm-2026-full.pdf',
                 'description' => 'Buku pedoman lengkap seluruh skema Program Kreativitas Mahasiswa (PKM) Tahun 2026 Direktorat Pembelajaran dan Kemahasiswaan.',
                 'category' => 'Panduan PKM 2026',
             ],
